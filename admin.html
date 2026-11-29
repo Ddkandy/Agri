@@ -107,47 +107,81 @@ window.addEventListener('error',function(e){
 
 <!-- ============ DASHBOARD ============ -->
 <div id="page-dashboard" class="page">
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-  <div onclick="window.location.href='extension.html'" class="cursor-pointer rounded-3xl p-6 text-white shadow-lg transition-transform hover:-translate-y-1 relative overflow-hidden" style="background:linear-gradient(135deg,#2563eb,#1d4ed8)">
-    <div class="flex justify-between items-start">
-      <div>
-        <div class="text-xs font-bold uppercase tracking-wider text-blue-100">EXTENSION PROGRESS</div>
-        <div class="mt-2 flex items-baseline gap-2">
-          <span class="text-4xl font-extrabold" id="extProgVal">0</span>
-          <span class="text-lg font-medium text-blue-200">/ <span id="extTargetVal">0</span></span>
-        </div>
-        <p class="text-xs text-blue-100 mt-1">Completed Extension Quantity (Click for details →)</p>
-      </div>
-      <div class="flex flex-col items-end gap-2"><div class="w-11 h-11 rounded-2xl bg-white/15 grid place-items-center text-xl">🌾</div></div>
-    </div>
-    <div class="mt-5 w-full bg-blue-950/40 rounded-full h-3 overflow-hidden">
-      <div id="extProgBar" class="bg-white h-full rounded-full transition-all duration-500" style="width: 0%"></div>
-    </div>
+<!-- Year filters -->
+<div class="card !p-4 flex flex-wrap items-end gap-4">
+  <div class="min-w-[210px]">
+    <label class="text-[11px] font-bold text-blue-800 uppercase">🌾 Extension — Season / Year</label>
+    <select id="dashExtYear" onchange="onDashYearChange('ext')" class="mt-1 bg-slate-50 text-xs"></select>
   </div>
-
-  <div onclick="window.location.href='development.html'" class="cursor-pointer rounded-3xl p-6 text-white shadow-lg transition-transform hover:-translate-y-1 relative overflow-hidden" style="background:linear-gradient(135deg,#059669,#047857)">
-    <div class="flex justify-between items-start">
-      <div>
-        <div class="text-xs font-bold uppercase tracking-wider text-emerald-100">DEVELOPMENT PROGRESS</div>
-        <div class="mt-2 flex items-baseline gap-2">
-          <span class="text-4xl font-extrabold" id="devProgVal">0</span>
-          <span class="text-lg font-medium text-emerald-200">/ <span id="devTargetVal">0</span></span>
-        </div>
-        <p class="text-xs text-emerald-100 mt-1">Completed Development Quantity (Click for details →)</p>
-      </div>
-      <div class="flex flex-col items-end gap-2"><div class="w-11 h-11 rounded-2xl bg-white/15 grid place-items-center text-xl">🏗️</div></div>
-    </div>
-    <div class="mt-5 w-full bg-emerald-950/40 rounded-full h-3 overflow-hidden">
-      <div id="devProgBar" class="bg-white h-full rounded-full transition-all duration-500" style="width: 0%"></div>
-    </div>
+  <div class="min-w-[210px]">
+    <label class="text-[11px] font-bold text-emerald-800 uppercase">🏗️ Development — Year</label>
+    <select id="dashDevYear" onchange="onDashYearChange('dev')" class="mt-1 bg-slate-50 text-xs"></select>
   </div>
+  <div class="text-[11px] text-slate-500 pb-2">All figures below follow the selected year.</div>
 </div>
 
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
-  <div class="card !p-4"><div class="text-xs text-slate-500">Extension Nodes</div><div class="text-2xl font-bold mt-1 text-indigo-600" id="kExt">0</div></div>
-  <div class="card !p-4"><div class="text-xs text-slate-500">Development Nodes</div><div class="text-2xl font-bold mt-1 text-emerald-600" id="kDev">0</div></div>
-  <div class="card !p-4"><div class="text-xs text-slate-500">Total Questions</div><div class="text-2xl font-bold mt-1" id="kQ">0</div></div>
-  <div class="card !p-4"><div class="text-xs text-slate-500">Total Responses</div><div class="text-2xl font-bold mt-1" id="kR">0</div></div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4">
+
+  <!-- EXTENSION -->
+  <div class="card !p-5 border-t-4 border-t-blue-600 bg-blue-50/30">
+    <div class="flex justify-between items-start">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700">🌾 Extension</div>
+        <div class="text-xs text-slate-500 mt-0.5" id="dashExtYearLabel">-</div>
+      </div>
+      <button onclick="window.location.href='extension.html'" class="text-[11px] font-semibold text-blue-700 hover:underline">Details →</button>
+    </div>
+    <div class="mt-3 text-[11px] text-slate-500">Target</div>
+    <div class="text-3xl font-extrabold text-blue-900" id="dExtTarget">0</div>
+    <div class="grid grid-cols-3 gap-2 mt-4 text-center">
+      <div class="rounded-xl bg-white border p-2"><div class="text-[10px] text-slate-500">Main Programs</div><div class="text-lg font-bold text-blue-800" id="dExtMain">0</div></div>
+      <div class="rounded-xl bg-white border p-2"><div class="text-[10px] text-slate-500">Sub Programs</div><div class="text-lg font-bold text-blue-800" id="dExtSub">0</div></div>
+      <div class="rounded-xl bg-white border p-2"><div class="text-[10px] text-slate-500">Entries</div><div class="text-lg font-bold text-blue-800" id="dExtEntries">0</div></div>
+    </div>
+  </div>
+
+  <!-- DEVELOPMENT TARGET -->
+  <div class="card !p-5 border-t-4 border-t-emerald-600 bg-emerald-50/30">
+    <div class="flex justify-between items-start">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">🏗️ Development Target</div>
+        <div class="text-xs text-slate-500 mt-0.5" id="dashDevYearLabel">-</div>
+      </div>
+      <button onclick="window.location.href='development.html'" class="text-[11px] font-semibold text-emerald-700 hover:underline">Details →</button>
+    </div>
+    <div class="mt-3 text-[11px] text-slate-500">Target</div>
+    <div class="text-3xl font-extrabold text-emerald-900" id="dDevTarget">0</div>
+    <div class="grid grid-cols-4 gap-2 mt-4 text-center">
+      <div class="rounded-xl bg-white border p-2"><div class="text-[10px] text-slate-500">Main Prog.</div><div class="text-lg font-bold text-emerald-800" id="dDevMain">0</div></div>
+      <div class="rounded-xl bg-white border p-2"><div class="text-[10px] text-slate-500">Sub Prog.</div><div class="text-lg font-bold text-emerald-800" id="dDevSub">0</div></div>
+      <div class="rounded-xl bg-white border p-2"><div class="text-[10px] text-slate-500">Items</div><div class="text-lg font-bold text-emerald-800" id="dDevItems">0</div></div>
+      <div class="rounded-xl bg-white border p-2"><div class="text-[10px] text-slate-500">Entries</div><div class="text-lg font-bold text-emerald-800" id="dDevEntries">0</div></div>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="card !p-5 border-t-4 border-t-indigo-600 bg-indigo-50/30">
+    <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">📈 Progress</div>
+    <div class="text-xs text-slate-500 mt-0.5">Completed quantity vs target</div>
+
+    <div class="mt-4">
+      <div class="flex justify-between items-baseline">
+        <span class="text-xs font-bold text-blue-800">🌾 Extension</span>
+        <span class="text-xs text-slate-600"><b class="text-blue-900 text-sm" id="pExtDone">0</b> / <span id="pExtTarget">0</span></span>
+      </div>
+      <div class="mt-1 w-full bg-blue-100 rounded-full h-2.5 overflow-hidden"><div id="pExtBar" class="bg-blue-600 h-full rounded-full transition-all duration-500" style="width:0%"></div></div>
+      <div class="flex justify-between text-[11px] text-slate-500 mt-1"><span id="pExtPct">0%</span><span>Remaining: <b id="pExtRem">0</b></span></div>
+    </div>
+
+    <div class="mt-4">
+      <div class="flex justify-between items-baseline">
+        <span class="text-xs font-bold text-emerald-800">🏗️ Development</span>
+        <span class="text-xs text-slate-600"><b class="text-emerald-900 text-sm" id="pDevDone">0</b> / <span id="pDevTarget">0</span></span>
+      </div>
+      <div class="mt-1 w-full bg-emerald-100 rounded-full h-2.5 overflow-hidden"><div id="pDevBar" class="bg-emerald-600 h-full rounded-full transition-all duration-500" style="width:0%"></div></div>
+      <div class="flex justify-between text-[11px] text-slate-500 mt-1"><span id="pDevPct">0%</span><span>Remaining: <b id="pDevRem">0</b></span></div>
+    </div>
+  </div>
 </div>
 
 <div class="grid md:grid-cols-3 gap-4 mt-5">
@@ -553,6 +587,7 @@ window.addEventListener('error',function(e){
         <tbody id="extDataTbody"></tbody>
       </table>
     </div>
+    <div id="extPager" class="flex flex-wrap items-center justify-between gap-2 pt-1"></div>
   </div>
 
   <div class="card space-y-4 border-t-4 border-t-emerald-600 bg-emerald-50/20">
@@ -609,6 +644,7 @@ window.addEventListener('error',function(e){
         <tbody id="devDataTbody"></tbody>
       </table>
     </div>
+    <div id="devPager" class="flex flex-wrap items-center justify-between gap-2 pt-1"></div>
   </div>
 
   <div class="hidden">
@@ -710,7 +746,7 @@ try{
 }catch(e){ console.error('Hierarchy parse error:', e); }
 
 var nodes=[], questions=[], users=[], responses=[], targetRecords=[], plItems=[], pivRecords=[];
-var curMain=null, curL1=null, curL2=null, curL3=null, curSub=null, curItem=null, curStep=1, selHierSub='sub1', selHierDiv=null, editingId=null;
+var curMain=null, curL1=null, curL2=null, curL3=null, curSub=null, curItem=null, curStep=1, selHierSub='sub1', selHierDiv=null, editingId=null, editingItem=null;
 
 const DEV_DEFAULT_QUESTIONS = [
   { text: 'මුලකුරු සහිත නම', type: 'short_text', options: [], required: true },
@@ -766,25 +802,7 @@ function renderDashboard(){
   responses = Array.isArray(responses) ? responses : [];
   targetRecords = Array.isArray(targetRecords) ? targetRecords : [];
 
-  var ext=nodes.filter(n=>n && n.main_type==='extension').length; 
-  var dev=nodes.filter(n=>n && n.main_type==='development').length;
-  document.getElementById('kExt').textContent=ext; 
-  document.getElementById('kDev').textContent=dev; 
-  document.getElementById('kQ').textContent=questions.length; 
-  document.getElementById('kR').textContent=responses.length;
-  
-  var extCount = responses.filter(r=>r && r.main_type==='extension').length;
-  var devCount = responses.filter(r=>r && r.main_type==='development').length;
-  var extT = targetRecords.filter(t=>t && t.main_type==='extension').reduce((acc,cur)=>acc+(Number(cur.target_value)||0),0);
-  var devT = targetRecords.filter(t=>t && t.main_type==='development').reduce((acc,cur)=>acc+(Number(cur.target_value)||0),0);
-  
-  document.getElementById('extProgVal').textContent = extCount.toLocaleString();
-  document.getElementById('extTargetVal').textContent = extT.toLocaleString();
-  document.getElementById('extProgBar').style.width = (extT>0?Math.min(100,Math.round((extCount/extT)*100)):0)+'%';
-  
-  document.getElementById('devProgVal').textContent = devCount.toLocaleString();
-  document.getElementById('devTargetVal').textContent = devT.toLocaleString();
-  document.getElementById('devProgBar').style.width = (devT>0?Math.min(100,Math.round((devCount/devT)*100)):0)+'%';
+  renderDashboardStats();
 
   var pub=nodes.filter(n=>n && n.is_published && n.level===1);
   var byMain={extension:[],development:[]}; pub.forEach(n=>{ if(byMain[n.main_type]) byMain[n.main_type].push(n); });
@@ -796,6 +814,105 @@ function renderDashboard(){
   });
   document.getElementById('publishedBox').innerHTML=html;
   document.getElementById('recentBox').innerHTML=responses.slice(0,8).map(r=>'<div class="flex justify-between gap-3 rounded-xl border p-3 text-[13px]"><div><b>'+(r.node_path||'')+'</b><div class="text-xs text-slate-500">'+(r.division||'')+' • '+(r.office||'')+'</div></div><div class="text-xs text-slate-400">'+(r.created_at?new Date(r.created_at).toLocaleDateString():'')+'</div></div>').join('')||'<div class="text-xs text-slate-400">No responses</div>';
+}
+
+/* ================= Dashboard (Extension / Development Target / Progress, filtered by year) ================= */
+var dashSel = { ext: undefined, dev: undefined };   // undefined = not chosen yet (use default), '' = All
+
+function dashYearOptions(mainType){
+  var set = new Set();
+  (nodes || []).forEach(function(n){ if(n && norm(n.main_type) === mainType && Number(n.level) === 1 && n.title) set.add(String(n.title)); });
+  (targetRecords || []).forEach(function(t){ if(t && norm(t.main_type) === mainType && t.level1) set.add(String(t.level1)); });
+  (responses || []).forEach(function(r){ if(r && norm(r.main_type) === mainType && r.level1) set.add(String(r.level1)); });
+  return Array.from(set);
+}
+
+function dashFillYearSelect(selId, kind, mainType){
+  var el = document.getElementById(selId);
+  if(!el) return '';
+  var opts = dashYearOptions(mainType);
+  var v = dashSel[kind];
+  if(v === undefined || (v !== '' && opts.indexOf(v) === -1)){
+    var firstPub = (nodes || []).find(function(n){ return n && norm(n.main_type) === mainType && Number(n.level) === 1 && n.is_published && n.title; });
+    v = firstPub ? String(firstPub.title) : (opts[0] || '');
+    if(v !== '' && opts.indexOf(v) === -1) v = opts[0] || '';
+    if(opts.length) dashSel[kind] = v;   // keep the default open until data has loaded
+  }
+  el.innerHTML = '<option value="">All Years</option>' + opts.map(function(o){ return '<option value="' + escHtml(o) + '">' + escHtml(o) + '</option>'; }).join('');
+  el.value = v;
+  return v;
+}
+
+function onDashYearChange(kind){
+  var el = document.getElementById(kind === 'ext' ? 'dashExtYear' : 'dashDevYear');
+  dashSel[kind] = el ? el.value : '';
+  renderDashboardStats();
+}
+
+function dashSetText(id, val){ var el = document.getElementById(id); if(el) el.textContent = val; }
+function dashPct(done, tgt){ return tgt > 0 ? Math.min(100, Math.round((done / tgt) * 100)) : (done > 0 ? 100 : 0); }
+function dashResponseQty(r){
+  var a = (r && r.answers && typeof r.answers === 'object') ? r.answers : {};
+  var q = Number(a.__progress_qty);
+  if(!isNaN(q) && a.__progress_qty !== '' && a.__progress_qty !== null && a.__progress_qty !== undefined) return q;
+  var p = Number(r && r.progress_qty);
+  return isNaN(p) ? 0 : p;
+}
+
+function renderDashboardStats(){
+  if(!document.getElementById('dExtTarget')) return;
+  var extYear = dashFillYearSelect('dashExtYear', 'ext', 'extension');
+  var devYear = dashFillYearSelect('dashDevYear', 'dev', 'development');
+  var tgts = Array.isArray(targetRecords) ? targetRecords : [];
+  var resp = Array.isArray(responses) ? responses : [];
+
+  function distinct(list, field){
+    var set = new Set();
+    list.forEach(function(x){ var v = String(x[field] || '').trim(); if(v) set.add(norm(v)); });
+    return set.size;
+  }
+  function sumTargets(list){ return list.reduce(function(a, t){ return a + (Number(t.target_value) || 0); }, 0); }
+
+  // ---- Extension
+  var extT = tgts.filter(function(t){ return t && norm(t.main_type) === 'extension' && (!extYear || norm(t.level1) === norm(extYear)); });
+  var extR = resp.filter(function(r){ return r && norm(r.main_type) === 'extension' && (!extYear || norm(r.level1) === norm(extYear)); });
+  var extTarget = sumTargets(extT);
+  var extDone = extR.reduce(function(a, r){ return a + dashResponseQty(r); }, 0);
+
+  // ---- Development (quantities are summed per item row, never double counted)
+  var devT = tgts.filter(function(t){ return t && norm(t.main_type) === 'development' && (!devYear || norm(t.level1) === norm(devYear)); });
+  var devR = resp.filter(function(r){ return r && norm(r.main_type) === 'development' && (!devYear || norm(r.level1) === norm(devYear)); });
+  var devTarget = sumTargets(devT);
+  var devDone = 0;
+  devR.forEach(function(r){
+    expandDevelopmentResponseRows(r).forEach(function(er){ devDone += (Number(er.qty) || 0); });
+  });
+
+  dashSetText('dashExtYearLabel', extYear || 'All Years');
+  dashSetText('dExtTarget', extTarget.toLocaleString());
+  dashSetText('dExtMain', distinct(extT, 'level2'));
+  dashSetText('dExtSub', distinct(extT, 'level3'));
+  dashSetText('dExtEntries', extR.length.toLocaleString());
+
+  dashSetText('dashDevYearLabel', devYear || 'All Years');
+  dashSetText('dDevTarget', devTarget.toLocaleString());
+  dashSetText('dDevMain', distinct(devT, 'level2'));
+  dashSetText('dDevSub', distinct(devT, 'level3'));
+  dashSetText('dDevItems', distinct(devT, 'item_name'));
+  dashSetText('dDevEntries', devR.length.toLocaleString());
+
+  var ep = dashPct(extDone, extTarget), dp = dashPct(devDone, devTarget);
+  dashSetText('pExtDone', extDone.toLocaleString());
+  dashSetText('pExtTarget', extTarget.toLocaleString());
+  dashSetText('pExtPct', ep + '%');
+  dashSetText('pExtRem', Math.max(0, extTarget - extDone).toLocaleString());
+  var eb = document.getElementById('pExtBar'); if(eb) eb.style.width = ep + '%';
+
+  dashSetText('pDevDone', devDone.toLocaleString());
+  dashSetText('pDevTarget', devTarget.toLocaleString());
+  dashSetText('pDevPct', dp + '%');
+  dashSetText('pDevRem', Math.max(0, devTarget - devDone).toLocaleString());
+  var db = document.getElementById('pDevBar'); if(db) db.style.width = dp + '%';
 }
 
 /* ================= Development Default Questions ================= */
@@ -1998,13 +2115,29 @@ function buildQuestionLookupMaps(){
   qTextByOrderMap = byOrder;
 }
 
-function resolveQuestionColumnTitle(rawKey, isDev, responseRow){
+function resolveQuestionColumnTitle(rawKey, isDev, responseRow, sampleVal){
   if(!qTextByIdMap || !qTextByOrderMap) buildQuestionLookupMaps();
   var k = String(rawKey || '').trim();
   if(!k) return '';
   if(norm(k) === 'node' || /^node_id$/i.test(k)) return '';
   if(norm(k) === 'tpl_contrib' || norm(k).startsWith('__item_contrib_')) return 'ගොවි දායකත්වය';
+  if(isDev) return getDevQuestionLabel(k, sampleVal, responseRow && responseRow.rawRecord ? responseRow.rawRecord : responseRow);
+
+  // 1. நேரடி ID பொருத்தம் (எ.கா: "q_n_1795741862738_1795741980190" -> "n_1795741862738_1795741980190")
   if(qTextByIdMap.has(k)) return qTextByIdMap.get(k);
+  var strippedId = k.replace(/^q_/i, '');
+  if(qTextByIdMap.has(strippedId)) return qTextByIdMap.get(strippedId);
+
+  // 2. Key-க்குள் question.id அடங்கியுள்ளதா எனச் சரிபார்த்தல் (எ.கா: q_n_1795741862738_1795741980190_0)
+  var exactSubstringMatch = (questions || []).find(function(q){
+    if(!q || !q.id) return false;
+    var qid = String(q.id).trim();
+    return qid.length > 3 && (k === qid || strippedId === qid || strippedId.startsWith(qid + '_') || k.includes(qid));
+  });
+  if(exactSubstringMatch){
+    var txt = String(exactSubstringMatch.question_text || exactSubstringMatch.title || exactSubstringMatch.label || '').trim();
+    if(txt) return txt;
+  }
 
   var numericParts = k.match(/\d+/g) || [];
   var matchedQuestion = null;
@@ -2013,9 +2146,9 @@ function resolveQuestionColumnTitle(rawKey, isDev, responseRow){
     var finalToken = numericParts[numericParts.length - 1];
     matchedQuestion = (questions || []).find(function(q){
       if(!q || q.id === undefined) return false;
-      var qid=String(q.id);
-      var qt=idTokens(qid);
-      return qid===finalToken || (qt.length && qt[qt.length-1]===finalToken);
+      var qid = String(q.id);
+      var qt = idTokens(qid);
+      return qid === finalToken || (qt.length && qt[qt.length - 1] === finalToken);
     }) || null;
   }
   if(!matchedQuestion){
@@ -2023,34 +2156,20 @@ function resolveQuestionColumnTitle(rawKey, isDev, responseRow){
       return q && q.id !== undefined && numericParts.includes(String(q.id));
     }) || null;
   }
-  if(!matchedQuestion && /^q_n_/i.test(k) && numericParts.length >= 3){
-    var nodeToken=numericParts[0];
-    var orderTokens=numericParts.slice(1,-1);
-    var rowNode=responseRow && (responseRow.node_id || (responseRow.rawRecord && responseRow.rawRecord.node_id));
-    var scopedNode=rowNode!==undefined && rowNode!==null ? String(rowNode) : nodeToken;
-    matchedQuestion=(questions||[]).find(function(q){
-      if(!q) return false;
-      var sameNode=(q.node_id!==undefined && String(q.node_id)===scopedNode);
-      var sameOrder=(q.order_index!==undefined && orderTokens.includes(String(q.order_index)));
-      return sameNode && sameOrder;
-    }) || (questions||[]).find(function(q){
-      return q && String(q.node_id||'')===nodeToken && q.order_index!==undefined && orderTokens.includes(String(q.order_index));
-    }) || null;
-  }
-  if(!matchedQuestion && numericParts.length){
-    var candidates=(questions||[]).filter(function(q){
-      if(!q || q.id===undefined) return false;
-      var qidTokens=String(q.id).match(/\d+/g)||[];
-      return qidTokens.length && numericParts.includes(qidTokens[qidTokens.length-1]);
+  if(!matchedQuestion && /^q_n_/i.test(k) && numericParts.length >= 2){
+    var nodeToken = 'n_' + numericParts[0];
+    var rowNode = responseRow && (responseRow.node_id || (responseRow.rawRecord && responseRow.rawRecord.node_id));
+    var scopedNode = rowNode !== undefined && rowNode !== null ? String(rowNode) : nodeToken;
+    var nodeQs = (questions || []).filter(function(q){
+      return q && (String(q.node_id || '') === scopedNode || String(q.node_id || '') === nodeToken);
     });
-    if(candidates.length>1 && /^q_n_/i.test(k)){
-      var nodeTok=numericParts[0], orderTok=numericParts.slice(1,-1);
-      var narrowed=candidates.filter(function(q){
-        return String(q.node_id||'')===nodeTok && orderTok.includes(String(q.order_index||''));
-      });
-      if(narrowed.length) candidates=narrowed;
+    if(nodeQs.length === 1) matchedQuestion = nodeQs[0];
+    else if(numericParts.length >= 3){
+      var orderTokens = numericParts.slice(1, -1);
+      matchedQuestion = nodeQs.find(function(q){
+        return q.order_index !== undefined && orderTokens.includes(String(q.order_index));
+      }) || null;
     }
-    matchedQuestion=candidates[0]||null;
   }
   if(matchedQuestion){
     var actualText = String(matchedQuestion.question_text || matchedQuestion.title || matchedQuestion.label || '').trim();
@@ -2075,48 +2194,220 @@ function resolveQuestionColumnTitle(rawKey, isDev, responseRow){
   return k;
 }
 
+/* ===== Development helpers: per-item rows, per-item edit/delete ===== */
+function escHtml(v){
+  return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function getDevQuestionLabel(key, sampleVal, row){
+  if(!key) return '';
+  var k = String(key).trim();
+  var kLower = k.toLowerCase();
+
+  if(kLower === 'tpl_contrib' || kLower.startsWith('__item_contrib_')) return 'ගොවි දායකත්වය';
+
+  var allQs = Array.isArray(questions) ? questions : [];
+  var getTxt = function(q){
+    return q ? String(q.question_text || q.text || q.title || q.label || '').trim() : '';
+  };
+
+  var kClean = k.replace(/^q_/i, '');
+
+  // 1. Direct or 'q_'-stripped ID match in questions
+  var directQ = allQs.find(function(q){
+    if(!q || q.id === undefined || q.id === null) return false;
+    var qid = String(q.id).trim();
+    return qid === k || qid === kClean || qid.replace(/^q_/i, '') === kClean;
+  });
+  if(directQ && getTxt(directQ)) return getTxt(directQ);
+
+  // 2. Last segment match (e.g. 1795665069454, 1795665109461, 1795741980190)
+  var parts = k.split('_').filter(Boolean);
+  var lastPart = parts.length ? parts[parts.length - 1] : k;
+  var lastClean = String(lastPart).replace(/^q_/i, '');
+
+  var byLast = allQs.find(function(q){
+    if(!q || q.id === undefined || q.id === null) return false;
+    var qid = String(q.id).trim();
+    var qidClean = qid.replace(/^q_/i, '');
+    return qid === lastPart || qidClean === lastClean || qid.endsWith('_' + lastClean);
+  });
+  if(byLast && getTxt(byLast)) return getTxt(byLast);
+
+  // 3. Match by node_id inside key or row.node_id
+  var qnMatch = k.match(/^(?:q_dev_n|q_n)_([^_]+)_(.+)$/i);
+  var candidateNodeIds = [];
+  if(qnMatch){
+    var nPart = String(qnMatch[1]).trim();
+    candidateNodeIds.push(nPart, 'n_' + nPart, nPart.replace(/^n_/i, ''));
+  }
+  if(row && row.node_id){
+    var rNode = String(row.node_id).trim();
+    candidateNodeIds.push(rNode, 'n_' + rNode, rNode.replace(/^n_/i, ''));
+  }
+  candidateNodeIds = [...new Set(candidateNodeIds.filter(Boolean))];
+
+  if(candidateNodeIds.length){
+    var nodeQs = allQs.filter(function(q){
+      if(!q || q.node_id === undefined || q.node_id === null) return false;
+      var qn = String(q.node_id).trim();
+      return candidateNodeIds.includes(qn) || candidateNodeIds.includes(qn.replace(/^n_/i, ''));
+    }).sort(function(a,b){ return (a.order_index||0) - (b.order_index||0); });
+
+    if(nodeQs.length){
+      var byIdInNode = nodeQs.find(function(q){
+        var qidClean = String(q.id || '').trim().replace(/^q_/i, '');
+        return qidClean === lastClean || String(q.id).trim() === lastPart || k.includes(String(q.id).trim());
+      });
+      if(byIdInNode && getTxt(byIdInNode)) return getTxt(byIdInNode);
+
+      var idxNum = parseInt(lastClean, 10);
+      if(!isNaN(idxNum)){
+        var byOrd = nodeQs.find(function(q){ return Number(q.order_index) === idxNum; });
+        if(byOrd && getTxt(byOrd)) return getTxt(byOrd);
+        if(idxNum >= 1 && idxNum <= nodeQs.length && getTxt(nodeQs[idxNum - 1])){
+          return getTxt(nodeQs[idxNum - 1]);
+        }
+      }
+    }
+  }
+
+  // 4. Any numeric token match against question id
+  var numTokens = k.match(/\d+/g) || [];
+  for(var i = numTokens.length - 1; i >= 0; i--){
+    var tok = numTokens[i];
+    var qByTok = allQs.find(function(q){
+      if(!q || q.id === undefined || q.id === null) return false;
+      var qidClean = String(q.id).trim().replace(/^q_/i, '');
+      return qidClean === tok || String(q.id).trim() === tok;
+    });
+    if(qByTok && getTxt(qByTok)) return getTxt(qByTok);
+  }
+
+  // 5. Default template index fallback
+  var tplDefMatch = k.match(/^tpl_def_(\d+)$/i);
+  if(tplDefMatch){
+    var dIdx = parseInt(tplDefMatch[1], 10);
+    if(DEV_DEFAULT_QUESTIONS[dIdx]) return DEV_DEFAULT_QUESTIONS[dIdx].text;
+  }
+
+  if(!/^q_(?:dev_)?n_/i.test(k)){
+    var qMatch = k.match(/_(\d+)$/);
+    if(qMatch){
+      var idx = parseInt(qMatch[1], 10) - 1;
+      if(idx >= 0 && idx < DEV_DEFAULT_QUESTIONS.length) return DEV_DEFAULT_QUESTIONS[idx].text;
+    }
+  }
+
+  var valStr = Array.isArray(sampleVal) ? sampleVal.join(', ') : String(sampleVal || '');
+  if(valStr.includes('නොමිලේ') || valStr.includes('ගොවි දායකත්වය')) return 'ගොවි දායකත්වය';
+
+  // 6. Clean fallback without 'අමතර ප්‍රශ්නය'
+  var tailIdx = parseInt(lastClean, 10);
+  if(!isNaN(tailIdx) && tailIdx >= 1 && tailIdx <= DEV_FIXED_ORDER_TITLES.length){
+    return DEV_FIXED_ORDER_TITLES[tailIdx - 1];
+  }
+
+  return 'විස්තර (' + lastClean + ')';
+}
+
+function getRecordItems(ans){
+  ans = (ans && typeof ans === 'object') ? ans : {};
+  var items = Array.isArray(ans.__selected_items) ? ans.__selected_items.filter(Boolean) : [];
+  if(!items.length && ans.__item_name){
+    items = String(ans.__item_name).split(',').map(function(x){ return x.trim(); }).filter(Boolean);
+  }
+  return items;
+}
+
+/* Quantity that belongs to ONE item (never the combined total when several items were saved together). */
+function getItemQtyFromAnswers(ans, item, itemCount){
+  var iq = (ans.__item_quantities && typeof ans.__item_quantities === 'object') ? ans.__item_quantities[item] : undefined;
+  if(iq !== undefined && iq !== null && iq !== '') return Number(iq);
+  var pq = (ans.__per_item_qty && typeof ans.__per_item_qty === 'object') ? ans.__per_item_qty[item] : undefined;
+  if(pq !== undefined && pq !== null && pq !== '') return Number(pq);
+  var tot = Number(ans.__progress_qty);
+  if(isNaN(tot)) return NaN;
+  return itemCount > 1 ? tot / itemCount : tot;
+}
+
+/* New answers object after changing the quantity of one item (total is recalculated). */
+function answersAfterItemQtyEdit(ans, item, newQty){
+  var out = Object.assign({}, ans);
+  var items = getRecordItems(ans);
+  if(!items.length) items = [item];
+  var eff = {};
+  items.forEach(function(it){ var q = getItemQtyFromAnswers(ans, it, items.length); eff[it] = isNaN(q) ? 0 : q; });
+  eff[item] = newQty;
+  out.__per_item_qty = eff;
+  if(ans.__item_quantities && typeof ans.__item_quantities === 'object'){
+    out.__item_quantities = Object.assign({}, ans.__item_quantities);
+    out.__item_quantities[item] = newQty;
+  }
+  out.__progress_qty = items.reduce(function(sum, it){ return sum + (Number(eff[it]) || 0); }, 0);
+  return out;
+}
+
+/* New answers object with ONE item removed from a multi-item entry. */
+function answersAfterItemDelete(ans, item){
+  var items = getRecordItems(ans);
+  var remaining = items.filter(function(it){ return it !== item; });
+  var out = Object.assign({}, ans);
+  var eff = {};
+  remaining.forEach(function(it){ var q = getItemQtyFromAnswers(ans, it, items.length); eff[it] = isNaN(q) ? 0 : q; });
+  out.__selected_items = remaining;
+  out.__item_name = remaining.join(', ');
+  out.__per_item_qty = eff;
+  ['__item_quantities','__item_specific','__per_item_answers'].forEach(function(mk){
+    if(ans[mk] && typeof ans[mk] === 'object' && !Array.isArray(ans[mk])){
+      var copy = Object.assign({}, ans[mk]); delete copy[item]; out[mk] = copy;
+    }
+  });
+  out.__progress_qty = remaining.reduce(function(sum, it){ return sum + (Number(eff[it]) || 0); }, 0);
+  return out;
+}
+
 function expandDevelopmentResponseRows(r){
   var ans = (r && r.answers && typeof r.answers === 'object') ? r.answers : {};
-  var selectedItems = Array.isArray(ans.__selected_items) ? ans.__selected_items.filter(Boolean) : [];
-  if(!selectedItems.length && ans.__item_name){
-    selectedItems = [ans.__item_name];
-  }
+  var selectedItems = getRecordItems(ans);
+
   if(selectedItems.length <= 1){
     var singleItem = selectedItems[0] || ans.__item_name || '-';
     var mergedSingle = Object.assign({}, ans, { __item_name: singleItem });
-    if(ans.__item_specific && ans.__item_specific[singleItem]){
-      Object.keys(ans.__item_specific[singleItem]).forEach(sk => { mergedSingle[sk] = ans.__item_specific[singleItem][sk]; });
+    if(ans.__item_specific && singleItem && ans.__item_specific[singleItem]){
+      Object.keys(ans.__item_specific[singleItem]).forEach(function(sk){ mergedSingle[sk] = ans.__item_specific[singleItem][sk]; });
     }
-    var singleQtyMap = (ans.__item_quantities && typeof ans.__item_quantities === 'object') ? ans.__item_quantities[singleItem] : null;
-    if(singleQtyMap !== undefined && singleQtyMap !== null && singleQtyMap !== '') mergedSingle.__progress_qty = singleQtyMap;
-    else if(ans.__per_item_qty && ans.__per_item_qty[singleItem] !== undefined) mergedSingle.__progress_qty = ans.__per_item_qty[singleItem];
+    var sq = getItemQtyFromAnswers(ans, singleItem, 1);
+    if(!isNaN(sq)) mergedSingle.__progress_qty = sq;
     return [{
       rawRecord: r,
       itemName: singleItem,
+      itemCount: 1,
+      qty: isNaN(sq) ? '' : sq,
       answers: mergedSingle
     }];
   }
-  return selectedItems.map(itName => {
+
+  return selectedItems.map(function(itName){
     var itemSpecificMap = (ans.__item_specific && typeof ans.__item_specific === 'object') ? ans.__item_specific[itName] : null;
-    var itemQtyMap = (ans.__item_quantities && typeof ans.__item_quantities === 'object') ? ans.__item_quantities[itName] : null;
-    var mergedAns = {};
-    var skipCommon = new Set(['ගොවි දායකත්වය']);
-    Object.keys(ans).forEach(k => {
-      if(k === '__item_specific') return;
-      var qTitle = resolveQuestionColumnTitle(k, true, r);
-      if(qTitle && skipCommon.has(qTitle)) return;
-      mergedAns[k] = ans[k];
-    });
+    var q = getItemQtyFromAnswers(ans, itName, selectedItems.length);
+    var mergedAns = Object.assign({}, ans);
+    // each row carries ONLY its own item: no combined list, no combined total, no other item's data
+    delete mergedAns.__item_specific;
+    delete mergedAns.__per_item_qty;
+    delete mergedAns.__item_quantities;
+    delete mergedAns.__per_item_answers;
+    mergedAns.__selected_items = [itName];
     mergedAns.__item_name = itName;
-    if(itemQtyMap !== undefined && itemQtyMap !== null && itemQtyMap !== ''){
-      mergedAns.__progress_qty = itemQtyMap;
-    }
+    mergedAns.__progress_qty = isNaN(q) ? '' : q;
     if(itemSpecificMap && typeof itemSpecificMap === 'object'){
-      Object.keys(itemSpecificMap).forEach(sk => { mergedAns[sk] = itemSpecificMap[sk]; });
+      Object.keys(itemSpecificMap).forEach(function(sk){ mergedAns[sk] = itemSpecificMap[sk]; });
     }
     return {
       rawRecord: r,
       itemName: itName,
+      itemCount: selectedItems.length,
+      qty: isNaN(q) ? '' : q,
       answers: mergedAns
     };
   });
@@ -2128,65 +2419,65 @@ function getOrderedDevQuestionColumns(devExpandedRows){
   buildQuestionLookupMaps();
 
   var skip = new Set(['__item_name','__selected_items','__item_specific','__item_quantities','__progress_qty','__officer_name','__user','__per_item_qty','__per_item_answers','node','node_id']);
-  var titleToKeys = new Map();
-  var extraTitlesOrder = [];
+  var colMap = new Map();
+  var itemNodeCache = new Map(), nodeQCache = new Map(), labelCache = new Map();
+  DEV_FIXED_ORDER_TITLES.forEach(function(t){
+    var keys = norm(t) === norm('ගොවි දායකත්වය') ? ['tpl_contrib'] : [];
+    colMap.set(norm(t), { title: t, keys: keys });
+  });
 
-  function registerKeyForTitle(title, rawKey){
-    var cleanTitle = String(title || '').trim();
-    var normT = norm(cleanTitle);
-    if(!normT || normT === 'node' || normT === 'node_id') return;
-    if(!titleToKeys.has(normT)){
-      titleToKeys.set(normT, { title: cleanTitle, keys: [] });
-      if(!DEV_FIXED_ORDER_TITLES.some(ft => norm(ft) === normT)){
-        extraTitlesOrder.push(normT);
-      }
-    }
-    var entry = titleToKeys.get(normT);
-    if(rawKey && !entry.keys.includes(rawKey)) entry.keys.push(rawKey);
+  function addCol(title, key){
+    var clean = String(title || '').trim();
+    var nLbl = norm(clean);
+    if(!nLbl || nLbl === 'node' || nLbl === 'node_id') return;
+    if(!colMap.has(nLbl)) colMap.set(nLbl, { title: clean, keys: [] });
+    var col = colMap.get(nLbl);
+    if(key !== undefined && key !== null && !col.keys.includes(key)) col.keys.push(key);
   }
 
-  // 1. Register all Development questions defined in Form Builder / Supabase
-  (questions || []).forEach(q => {
-    if(!q || !q.question_text) return;
-    var parentNode = (nodes || []).find(n => String(n.id) === String(q.node_id));
-    if(!parentNode || norm(parentNode.main_type) === 'development'){
-      registerKeyForTitle(q.question_text, String(q.id));
-    }
-  });
-
-  // 2. Register all question keys present in response answers
-  (devExpandedRows || []).forEach(er => {
+  (devExpandedRows || []).forEach(function(er){
     var ans = (er && er.answers && typeof er.answers === 'object') ? er.answers : {};
-    Object.keys(ans).forEach(rawKey => {
-      if(skip.has(rawKey) || skip.has(norm(rawKey))) return;
-      var title = resolveQuestionColumnTitle(rawKey, true, er.rawRecord || er);
-      if(!title && !rawKey.startsWith('__') && norm(rawKey) !== 'node' && norm(rawKey) !== 'node_id') title = rawKey;
-      if(title) registerKeyForTitle(title, rawKey);
+    var raw = er.rawRecord || er;
+
+    // special questions created in Admin for this node and for the selected item
+    var itemKey = norm(er.itemName || ans.__item_name || '');
+    if(!itemNodeCache.has(itemKey)){
+      itemNodeCache.set(itemKey, (nodes || []).find(function(n){
+        return n && Number(n.level) === 4 && norm(n.title) === itemKey;
+      }) || null);
+    }
+    var itemNode = itemNodeCache.get(itemKey);
+    var nodeIds = [String(raw.node_id || '').trim()].filter(Boolean);
+    if(itemNode && itemNode.id){
+      var inId = String(itemNode.id).trim();
+      if(!nodeIds.includes(inId)) nodeIds.push(inId);
+    }
+    var nodeKey = nodeIds.join('|');
+    if(!nodeQCache.has(nodeKey)){
+      nodeQCache.set(nodeKey, (questions || []).filter(function(q){
+        return q && nodeIds.includes(String(q.node_id || '').trim());
+      }).sort(function(a,b){ return (a.order_index||0) - (b.order_index||0); }));
+    }
+    nodeQCache.get(nodeKey).forEach(function(q){
+      var qt = String(q.question_text || q.text || q.title || q.label || '').trim();
+      addCol(qt, q.id);
+    });
+
+    Object.keys(ans).forEach(function(k){
+      if(k.startsWith('__') || skip.has(k) || skip.has(norm(k))) return;
+      var valStr = Array.isArray(ans[k]) ? ans[k].join(', ') : String(ans[k] || '');
+      var lKey = k + '||' + (raw.node_id || '') + '||' + (/නොමිලේ|ගොවි දායකත්වය/.test(valStr) ? 1 : 0);
+      if(!labelCache.has(lKey)) labelCache.set(lKey, resolveQuestionColumnTitle(k, true, raw, ans[k]));
+      var lbl = labelCache.get(lKey);
+      if(!lbl){
+        if(valStr.includes('නොමිලේ') || valStr.includes('ගොවි දායකත්වය')) lbl = 'ගොවි දායකත්වය';
+        else lbl = k;
+      }
+      addCol(lbl, k);
     });
   });
 
-  var orderedCols = [];
-  DEV_FIXED_ORDER_TITLES.forEach(fixedTitle => {
-    var normT = norm(fixedTitle);
-    var found = titleToKeys.get(normT);
-    var keysList = found ? found.keys.slice() : [];
-    if(normT === norm('ගොවි දායකත්වය') && !keysList.includes('tpl_contrib')){
-      keysList.unshift('tpl_contrib');
-    }
-    orderedCols.push({
-      title: fixedTitle,
-      keys: keysList
-    });
-  });
-
-  extraTitlesOrder.forEach(extraNorm => {
-    var extraCol = titleToKeys.get(extraNorm);
-    if(extraCol && extraCol.title){
-      orderedCols.push(extraCol);
-    }
-  });
-
-  return orderedCols;
+  return Array.from(colMap.values());
 }
 
 function getDynamicAnswerColumns(recordsList, isDev){
@@ -2199,6 +2490,7 @@ function getDynamicAnswerColumns(recordsList, isDev){
   var skip = new Set(['__item_name','__selected_items','__item_specific','__item_quantities','__progress_qty','__officer_name','__user','__per_item_qty','__per_item_answers','node','node_id']);
   var colMap = new Map();
   var colOrder = [];
+  var titleCache = new Map();
 
   recordsList.forEach(entry => {
     var r = (entry && entry.rawRecord) ? entry.rawRecord : entry;
@@ -2207,7 +2499,9 @@ function getDynamicAnswerColumns(recordsList, isDev){
     Object.keys(ans).forEach(rawKey => {
       if(skip.has(rawKey) || skip.has(norm(rawKey))) return;
       if(!isNonEmptyCellValue(ans[rawKey])) return;
-      var title = resolveQuestionColumnTitle(rawKey, false, r);
+      var tKey = rawKey + '||' + ((r && r.node_id) || '');
+      if(!titleCache.has(tKey)) titleCache.set(tKey, resolveQuestionColumnTitle(rawKey, false, r));
+      var title = titleCache.get(tKey);
       if(!title) return;
       var normTitle = norm(title);
       if(!colMap.has(normTitle)){
@@ -2232,7 +2526,16 @@ function getColumnValueFromAnswers(ans, col){
   }
   if(norm(col.title) === norm('ගොවි දායකත්වය')){
     if(isNonEmptyCellValue(ans.tpl_contrib)) return formatCellVal(ans.tpl_contrib);
+    var itName = ans.__item_name || '';
     if(ans.__item_specific && typeof ans.__item_specific === 'object'){
+      if(itName && ans.__item_specific[itName] && typeof ans.__item_specific[itName] === 'object'){
+        var spTarget = ans.__item_specific[itName];
+        for(var sk0 in spTarget){
+          if(norm(sk0) === 'tpl_contrib' || String(spTarget[sk0]).includes('නොමිලේ') || String(spTarget[sk0]).includes('ගොවි දායකත්වය')){
+            return formatCellVal(spTarget[sk0]);
+          }
+        }
+      }
       for(var ik in ans.__item_specific){
         var spObj = ans.__item_specific[ik];
         if(spObj && typeof spObj === 'object'){
@@ -2301,6 +2604,62 @@ function fillDataFilters(){
   initDataFilters();
 }
 
+/* ===== Data View pagination (100 rows per page) ===== */
+var DATA_PAGE_SIZE = 100;
+var dataPage = { ext: 1, dev: 1 };
+var dataFilterSig = { ext: null, dev: null };
+
+function dataPageSlice(list, kind, sig){
+  if(dataFilterSig[kind] !== sig){ dataFilterSig[kind] = sig; dataPage[kind] = 1; }   // filters changed -> back to page 1
+  var pages = Math.max(1, Math.ceil(list.length / DATA_PAGE_SIZE));
+  if(dataPage[kind] > pages) dataPage[kind] = pages;
+  if(dataPage[kind] < 1) dataPage[kind] = 1;
+  var start = (dataPage[kind] - 1) * DATA_PAGE_SIZE;
+  return list.slice(start, start + DATA_PAGE_SIZE);
+}
+
+function dataPageNumbers(cur, total){
+  var out = [];
+  if(total <= 9){ for(var i = 1; i <= total; i++) out.push(i); return out; }
+  var start = Math.max(2, cur - 2), end = Math.min(total - 1, cur + 2);
+  if(cur <= 4){ start = 2; end = 6; }
+  if(cur >= total - 3){ start = total - 5; end = total - 1; }
+  out.push(1);
+  if(start > 2) out.push('…');
+  for(var p = start; p <= end; p++) out.push(p);
+  if(end < total - 1) out.push('…');
+  out.push(total);
+  return out;
+}
+
+function renderDataPager(elId, kind, totalRows){
+  var el = document.getElementById(elId);
+  if(!el) return;
+  if(!totalRows){ el.innerHTML = ''; return; }
+  var pages = Math.max(1, Math.ceil(totalRows / DATA_PAGE_SIZE));
+  var cur = Math.min(Math.max(1, dataPage[kind]), pages);
+  var from = (cur - 1) * DATA_PAGE_SIZE + 1;
+  var to = Math.min(totalRows, cur * DATA_PAGE_SIZE);
+  var info = '<div class="text-[11px] text-slate-500">Showing <b>' + from.toLocaleString() + '–' + to.toLocaleString() + '</b> of <b>' + totalRows.toLocaleString() + '</b> rows' + (pages > 1 ? ' • Page ' + cur + ' of ' + pages : '') + '</div>';
+  if(pages <= 1){ el.innerHTML = info; return; }
+  var base = 'px-2.5 py-1 rounded-lg border text-xs font-semibold ';
+  var btns = '<button ' + (cur === 1 ? 'disabled ' : '') + 'onclick="goDataPage(\'' + kind + '\',' + (cur - 1) + ')" class="' + base + (cur === 1 ? 'text-slate-300 bg-slate-50 cursor-not-allowed' : 'bg-white text-slate-700 hover:bg-slate-50') + '">‹ Prev</button>';
+  dataPageNumbers(cur, pages).forEach(function(p){
+    if(p === '…') btns += '<span class="px-1 text-slate-400 text-xs">…</span>';
+    else btns += '<button onclick="goDataPage(\'' + kind + '\',' + p + ')" class="' + base + (p === cur ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 hover:bg-slate-50') + '">' + p + '</button>';
+  });
+  btns += '<button ' + (cur === pages ? 'disabled ' : '') + 'onclick="goDataPage(\'' + kind + '\',' + (cur + 1) + ')" class="' + base + (cur === pages ? 'text-slate-300 bg-slate-50 cursor-not-allowed' : 'bg-white text-slate-700 hover:bg-slate-50') + '">Next ›</button>';
+  el.innerHTML = info + '<div class="flex flex-wrap items-center gap-1">' + btns + '</div>';
+}
+
+function goDataPage(kind, p){
+  dataPage[kind] = p;
+  renderData();
+  var tb = document.getElementById(kind === 'ext' ? 'extDataTbody' : 'devDataTbody');
+  var card = tb && tb.closest ? tb.closest('.card') : null;
+  if(card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 function renderData(){
   responses = Array.isArray(responses) ? responses : [];
   initDataFilters();
@@ -2324,6 +2683,7 @@ function renderData(){
            (!eAi  || norm(aiName) === norm(eAi));
   });
   window.filteredExtResponses = extFiltered;
+  var extPageRows = dataPageSlice(extFiltered, 'ext', [eSes,ePr,eSub,eAd,eAi].join('\u0001'));
 
   var dYr   = document.getElementById('devF_Year').value;
   var dPr   = document.getElementById('devF_MainProg').value;
@@ -2349,6 +2709,7 @@ function renderData(){
     });
   });
   window.filteredDevResponses = devExpandedRows;
+  var devPageRows = dataPageSlice(devExpandedRows, 'dev', [dYr,dPr,dSub,dItem,dAd,dAi].join('\u0001'));
 
   document.getElementById('extDataCount').textContent = extFiltered.length;
   document.getElementById('devDataCount').textContent = devExpandedRows.length;
@@ -2363,7 +2724,7 @@ function renderData(){
       '<th>Date</th><th>Action</th></tr>';
   }
   var extColSpan = 8 + extCols.length;
-  document.getElementById('extDataTbody').innerHTML = extFiltered.length ? extFiltered.map(r => {
+  document.getElementById('extDataTbody').innerHTML = extFiltered.length ? extPageRows.map(r => {
     var catName = r.level2 || 'Extension';
     var badgeCls = getCategoryColorClass(catName);
     var adName = resolveAdOfficeForDivision(r.division || r.office);
@@ -2391,32 +2752,38 @@ function renderData(){
       '<th>Item</th>' +
       '<th>AI Officer</th>' +
       '<th>Qty</th>' +
-      devCols.map(col => '<th class="whitespace-nowrap">' + col.title + '</th>').join('') +
+      devCols.map(col => '<th class="whitespace-nowrap">' + escHtml(col.title) + '</th>').join('') +
       '<th>Date</th>' +
       '<th>Action</th>' +
       '</tr>';
   }
   var devColSpan = 8 + devCols.length;
-  document.getElementById('devDataTbody').innerHTML = devExpandedRows.length ? devExpandedRows.map(er => {
+  document.getElementById('devDataTbody').innerHTML = devExpandedRows.length ? devPageRows.map(er => {
     var r = er.rawRecord;
     var progName = r.level2 || 'Development';
     var badgeCls = getCategoryColorClass(progName);
-    var adName = resolveAdOfficeForDivision(r.division || r.office);
     var aiName = cleanOffName(r.division || r.office);
     var ans = er.answers || {};
     var officerName = ans.__officer_name || getOfficerNameByDivision(aiName) || '-';
+    var qtyVal = (er.qty !== undefined && er.qty !== null && er.qty !== '') ? er.qty : '-';
     return '<tr>' +
-      '<td class="text-xs">' + (r.level1 || '-') + '</td>' +
-      '<td class="text-xs"><span class="px-2.5 py-1 rounded-full border font-bold text-[11px] ' + badgeCls + '">' + progName + '</span></td>' +
-      '<td class="text-xs font-semibold">' + (r.level3 || '-') + '</td>' +
-      '<td class="text-xs font-bold text-emerald-900">' + (er.itemName || '-') + '</td>' +
-      '<td class="text-xs font-semibold text-indigo-900">' + officerName + '</td>' +
-      '<td class="text-xs font-bold text-emerald-700">' + (ans.__progress_qty !== undefined && ans.__progress_qty !== '' ? ans.__progress_qty : (ans.__per_item_qty && ans.__per_item_qty[er.itemName] !== undefined ? ans.__per_item_qty[er.itemName] : '-')) + '</td>' +
-      devCols.map(col => '<td class="text-xs">' + getColumnValueFromAnswers(ans, col) + '</td>').join('') +
+      '<td class="text-xs">' + escHtml(r.level1 || '-') + '</td>' +
+      '<td class="text-xs"><span class="px-2.5 py-1 rounded-full border font-bold text-[11px] ' + badgeCls + '">' + escHtml(progName) + '</span></td>' +
+      '<td class="text-xs font-semibold">' + escHtml(r.level3 || '-') + '</td>' +
+      '<td class="text-xs font-bold text-emerald-900">' + escHtml(er.itemName || '-') + '</td>' +
+      '<td class="text-xs font-semibold text-indigo-900">' + escHtml(officerName) + '</td>' +
+      '<td class="text-xs font-bold text-emerald-700">' + escHtml(qtyVal) + '</td>' +
+      devCols.map(col => '<td class="text-xs">' + escHtml(getColumnValueFromAnswers(ans, col)) + '</td>').join('') +
       '<td class="text-xs whitespace-nowrap">' + (r.created_at ? new Date(r.created_at).toLocaleDateString() : '') + '</td>' +
-      '<td class="whitespace-nowrap space-x-2"><button onclick="openEditData(\'' + r.id + '\')" class="text-indigo-600 font-semibold text-xs">Edit</button><button onclick="delData(\'' + r.id + '\')" class="text-red-500 text-xs">Del</button></td>' +
+      '<td class="whitespace-nowrap space-x-2">' +
+        '<button data-id="' + escHtml(r.id) + '" data-item="' + escHtml(er.itemName || '') + '" onclick="openEditData(this.dataset.id, this.dataset.item)" class="text-indigo-600 font-semibold text-xs">Edit</button>' +
+        '<button data-id="' + escHtml(r.id) + '" data-item="' + escHtml(er.itemName || '') + '" onclick="delData(this.dataset.id, this.dataset.item)" class="text-red-500 text-xs">Del</button>' +
+      '</td>' +
     '</tr>';
   }).join('') : '<tr><td colspan="' + devColSpan + '" class="text-center text-xs text-slate-400 py-5">No Development data</td></tr>';
+
+  renderDataPager('extPager', 'ext', extFiltered.length);
+  renderDataPager('devPager', 'dev', devExpandedRows.length);
 }
 
 function getOfficerNameByDivision(divName){
@@ -2425,22 +2792,54 @@ function getOfficerNameByDivision(divName){
   return u ? (u.officer_name || u.name || '') : '';
 }
 
-function openEditData(id){
+function openEditData(id, item){
   var rec = responses.find(x => String(x.id) === String(id));
   if(!rec) return;
   editingId = rec.id;
+  editingItem = item ? String(item) : null;
+  var isDev = norm(rec.main_type) === 'development';
   var ans = Object.assign({}, (rec.answers && typeof rec.answers === 'object') ? rec.answers : {});
-  var keys = Object.keys(ans);
-  if(!keys.length) keys = ['__progress_qty', 'note'];
+  var fields = [];
 
-  document.getElementById('editRecordMeta').textContent = (rec.main_type || '').toUpperCase() + ' • ' + (rec.division || rec.office || '');
-  document.getElementById('editFields').innerHTML = keys.map(k => {
-    var val = ans[k];
-    var displayVal = Array.isArray(val) ? val.join(', ') : (val !== undefined && val !== null ? String(val) : '');
-    var label = k === '__progress_qty' ? 'Progress Qty' : (k === '__item_name' ? 'Item Name' : (k === '__officer_name' ? 'AI Officer Name' : (resolveQuestionColumnTitle(k, norm(rec.main_type) === 'development', rec) || k)));
+  if(isDev && editingItem){
+    // edit ONLY the clicked item
+    var items = getRecordItems(ans);
+    var sp = (ans.__item_specific && typeof ans.__item_specific === 'object' && ans.__item_specific[editingItem] && typeof ans.__item_specific[editingItem] === 'object') ? ans.__item_specific[editingItem] : {};
+    var row = expandDevelopmentResponseRows(rec).find(e => e.itemName === editingItem);
+    fields.push({ scope: 'qty', key: '__progress_qty', label: 'Qty (' + editingItem + ')', val: row ? row.qty : '' });
+    Object.keys(sp).forEach(k => {
+      if(k.startsWith('__')) return;
+      fields.push({ scope: 'item', key: k, label: resolveQuestionColumnTitle(k, true, rec, sp[k]) || k, val: sp[k] });
+    });
+    Object.keys(ans).forEach(k => {
+      if(k.startsWith('__') || Object.prototype.hasOwnProperty.call(sp, k)) return;
+      var v = ans[k];
+      if(v && typeof v === 'object' && !Array.isArray(v)) return;
+      var lbl = resolveQuestionColumnTitle(k, true, rec, v) || k;
+      fields.push({ scope: 'common', key: k, label: lbl + (items.length > 1 ? ' (shared by all items in this entry)' : ''), val: v });
+    });
+    if(ans.__officer_name !== undefined) fields.push({ scope: 'common', key: '__officer_name', label: 'AI Officer Name' + (items.length > 1 ? ' (shared by all items in this entry)' : ''), val: ans.__officer_name });
+  } else {
+    Object.keys(ans).forEach(k => {
+      var v = ans[k];
+      if(k.startsWith('__') && k !== '__progress_qty' && k !== '__officer_name' && k !== '__item_name') return;
+      if(v && typeof v === 'object' && !Array.isArray(v)) return;
+      if(k === '__item_name' && isDev) return;
+      var lbl = k === '__progress_qty' ? 'Progress Qty' : (k === '__item_name' ? 'Item Name' : (k === '__officer_name' ? 'AI Officer Name' : (resolveQuestionColumnTitle(k, isDev, rec, v) || k)));
+      fields.push({ scope: 'common', key: k, label: lbl, val: v });
+    });
+    if(!fields.length){
+      fields.push({ scope: 'common', key: '__progress_qty', label: 'Progress Qty', val: '' });
+      fields.push({ scope: 'common', key: 'note', label: 'note', val: '' });
+    }
+  }
+
+  document.getElementById('editRecordMeta').textContent = (rec.main_type || '').toUpperCase() + ' • ' + (rec.division || rec.office || '') + (editingItem ? ' • ' + editingItem : '');
+  document.getElementById('editFields').innerHTML = fields.map(f => {
+    var displayVal = Array.isArray(f.val) ? f.val.join(', ') : (f.val !== undefined && f.val !== null ? String(f.val) : '');
     return '<div class="grid sm:grid-cols-[200px_1fr] gap-2 items-center bg-white p-2.5 rounded-xl border">' +
-      '<label class="text-xs font-bold text-slate-700">' + label + '</label>' +
-      '<input type="text" data-edit-key="' + encodeURIComponent(k) + '" data-is-arr="' + (Array.isArray(val) ? '1' : '0') + '" value="' + displayVal.replace(/"/g, '&quot;') + '" class="bg-slate-50 text-xs">' +
+      '<label class="text-xs font-bold text-slate-700">' + escHtml(f.label) + '</label>' +
+      '<input type="text" data-edit-key="' + encodeURIComponent(f.key) + '" data-scope="' + f.scope + '" data-is-arr="' + (Array.isArray(f.val) ? '1' : '0') + '" value="' + escHtml(displayVal) + '" class="bg-slate-50 text-xs">' +
     '</div>';
   }).join('');
 
@@ -2451,6 +2850,7 @@ function openEditData(id){
 
 function closeEdit(){
   editingId = null;
+  editingItem = null;
   var box = document.getElementById('editBox');
   if(box) box.classList.add('hidden');
   var ef = document.getElementById('editFields');
@@ -2462,24 +2862,55 @@ async function saveEdit(){
   var idx = responses.findIndex(x => String(x.id) === String(editingId));
   if(idx === -1) return;
 
+  var item = editingItem;
   var updatedAns = Object.assign({}, (responses[idx].answers && typeof responses[idx].answers === 'object') ? responses[idx].answers : {});
-  document.querySelectorAll('[data-edit-key]').forEach(inp => {
-    var k = decodeURIComponent(inp.dataset.editKey);
-    var raw = inp.value;
-    if(inp.dataset.isArr === '1'){
-      updatedAns[k] = raw.split(',').map(s => s.trim()).filter(Boolean);
-    } else if(k === '__progress_qty' && raw !== '' && !isNaN(Number(raw))){
-      updatedAns[k] = Number(raw);
-    } else {
-      updatedAns[k] = raw;
-    }
-  });
+  var inputs = Array.from(document.querySelectorAll('[data-edit-key]'));
 
-  responses[idx] = Object.assign({}, responses[idx], { answers: updatedAns });
-  if(sb){
-    var updateResult=await sb.from('responses').update({ answers: updatedAns }).eq('id', editingId);
-    if(updateResult.error) return showToast('Data Update Failed: '+updateResult.error.message,false);
+  if(item){
+    var qtyInp = inputs.find(i => i.dataset.scope === 'qty');
+    if(qtyInp){
+      var nq = Number(qtyInp.value);
+      if(qtyInp.value.trim() === '' || isNaN(nq) || nq < 0) return showToast('Please enter a valid Qty', false);
+      updatedAns = answersAfterItemQtyEdit(updatedAns, item, nq);
+    }
+    var spAll = Object.assign({}, (updatedAns.__item_specific && typeof updatedAns.__item_specific === 'object') ? updatedAns.__item_specific : {});
+    var spItem = Object.assign({}, (spAll[item] && typeof spAll[item] === 'object') ? spAll[item] : {});
+    var singleItem = getRecordItems(updatedAns).length <= 1;
+    inputs.forEach(inp => {
+      var k = decodeURIComponent(inp.dataset.editKey);
+      var scope = inp.dataset.scope;
+      if(scope === 'qty') return;
+      var val = inp.dataset.isArr === '1' ? inp.value.split(',').map(s => s.trim()).filter(Boolean) : inp.value;
+      if(scope === 'item'){
+        spItem[k] = val;
+        if(singleItem && Object.prototype.hasOwnProperty.call(updatedAns, k)) updatedAns[k] = val;
+      } else {
+        updatedAns[k] = val;
+      }
+    });
+    if(Object.keys(spItem).length){
+      spAll[item] = spItem;
+      updatedAns.__item_specific = spAll;
+    }
+  } else {
+    inputs.forEach(inp => {
+      var k = decodeURIComponent(inp.dataset.editKey);
+      var raw = inp.value;
+      if(inp.dataset.isArr === '1'){
+        updatedAns[k] = raw.split(',').map(s => s.trim()).filter(Boolean);
+      } else if(k === '__progress_qty' && raw !== '' && !isNaN(Number(raw))){
+        updatedAns[k] = Number(raw);
+      } else {
+        updatedAns[k] = raw;
+      }
+    });
   }
+
+  if(sb){
+    var updateResult = await sb.from('responses').update({ answers: updatedAns }).eq('id', editingId);
+    if(updateResult.error) return showToast('Data Update Failed: ' + updateResult.error.message, false);
+  }
+  responses[idx] = Object.assign({}, responses[idx], { answers: updatedAns });
   closeEdit(); renderData(); renderDashboard();
   showToast('Data Updated ✓', true);
 }
@@ -2502,7 +2933,7 @@ function downloadCategoryExcel(type){
       'Sub Program': r.level3 || '',
       'Item': (entry && entry.itemName) || ans.__item_name || '',
       'AI Officer': ans.__officer_name || getOfficerNameByDivision(aiName) || '',
-      'Qty': (ans.__progress_qty !== undefined && ans.__progress_qty !== '') ? ans.__progress_qty : (ans.__per_item_qty && ans.__per_item_qty[(entry && entry.itemName) || ans.__item_name] !== undefined ? ans.__per_item_qty[(entry && entry.itemName) || ans.__item_name] : '')
+      'Qty': (entry && entry.qty !== undefined && entry.qty !== null) ? entry.qty : ''
     } : {
       'Program': r.level2 || '',
       'Session': r.level1 || '',
@@ -2513,7 +2944,8 @@ function downloadCategoryExcel(type){
     };
     dynCols.forEach(col => {
       var valStr = getColumnValueFromAnswers(ans, col);
-      base[col.title] = valStr === '-' ? '' : valStr;
+      var colName = Object.prototype.hasOwnProperty.call(base, col.title) ? col.title + ' (Q)' : col.title;
+      base[colName] = valStr === '-' ? '' : valStr;
     });
     base['Date'] = r.created_at ? new Date(r.created_at).toLocaleString() : '';
     return base;
@@ -2526,10 +2958,35 @@ function downloadCategoryExcel(type){
   XLSX.writeFile(wb, 'Admin_' + label + '_Filtered_Data.xlsx');
 }
 
-async function delData(id){
-  responses=responses.filter(x=>x.id!==id);
-  if(sb) await sb.from('responses').delete().eq('id',id);
-  renderData();
+async function delData(id, item){
+  var idx = responses.findIndex(x => String(x.id) === String(id));
+  if(idx === -1) return;
+  var rec = responses[idx];
+  var items = getRecordItems(rec.answers);
+
+  // several items were saved together: remove ONLY the clicked item
+  if(norm(rec.main_type) === 'development' && item && items.length > 1){
+    if(!confirm('Delete only "' + item + '"? The other item(s) saved with it will be kept.')) return;
+    var newAns = answersAfterItemDelete(rec.answers, item);
+    if(sb){
+      var up = await sb.from('responses').update({ answers: newAns }).eq('id', rec.id);
+      if(up.error) return showToast('Delete Failed: ' + up.error.message, false);
+    }
+    responses[idx] = Object.assign({}, rec, { answers: newAns });
+    if(String(editingId) === String(rec.id)) closeEdit();
+    renderData(); renderDashboard();
+    showToast('Item deleted ✓', true);
+    return;
+  }
+
+  if(!confirm('Delete this record?')) return;
+  if(sb){
+    var del = await sb.from('responses').delete().eq('id', rec.id);
+    if(del.error) return showToast('Delete Failed: ' + del.error.message, false);
+  }
+  responses = responses.filter(x => String(x.id) !== String(id));
+  if(String(editingId) === String(id)) closeEdit();
+  renderData(); renderDashboard();
 }
 
 /* ================= Users (Supabase Save & Refresh Sync) ================= */
@@ -2652,6 +3109,68 @@ function selH(id){selHierSub=id;selHierDiv=null;renderHierarchy();}
 function selDiv(d){selHierDiv=d;renderHierarchy();}
 
 /* ================= Supabase Sync ================= */
+/* Fetch every row of a table (Supabase returns at most 1000 rows per request). */
+async function sbFetchAllRows(table, orderCols){
+  var out = [], from = 0, step = 1000;
+  while(true){
+    var qy = sb.from(table).select('*');
+    (orderCols || []).forEach(function(c){
+      if(Array.isArray(c)) qy = qy.order(c[0], { ascending: c[1] !== false });
+      else qy = qy.order(c);
+    });
+    var res = await qy.range(from, from + step - 1);
+    if(res.error) return { data: null, error: res.error };
+    var chunk = Array.isArray(res.data) ? res.data : [];
+    out = out.concat(chunk);
+    if(chunk.length < step) break;
+    from += step;
+  }
+  return { data: out, error: null };
+}
+
+function collectResponseAnswerKeys(){
+  var keys = new Set();
+  (responses || []).forEach(function(r){
+    var ans = (r && r.answers && typeof r.answers === 'object') ? r.answers : {};
+    Object.keys(ans).forEach(function(k){ if(!k.startsWith('__')) keys.add(k); });
+    var sp = ans.__item_specific;
+    if(sp && typeof sp === 'object'){
+      Object.keys(sp).forEach(function(item){
+        var o = sp[item];
+        if(o && typeof o === 'object') Object.keys(o).forEach(function(k){ if(!k.startsWith('__')) keys.add(k); });
+      });
+    }
+  });
+  return Array.from(keys);
+}
+
+async function hydrateMissingQuestions(){
+  if(!sb) return;
+  try{
+    var have = new Set((questions || []).map(function(q){ return String(q.id).trim(); }));
+    var missing = new Set();
+    collectResponseAnswerKeys().forEach(function(k){
+      var key = String(k).trim();
+      if(!key || /^tpl_/i.test(key) || key.toLowerCase().startsWith('__item_contrib_')) return;
+      var parts = key.split('_').filter(Boolean);
+      var last = parts.length ? parts[parts.length - 1] : key;
+      var cands = [key, key.replace(/^q_/i, ''), last];
+      var found = cands.some(function(c){ return have.has(c) || have.has('q_' + c); });
+      if(!found) cands.forEach(function(c){ if(c) missing.add(c); });
+    });
+    var ids = Array.from(missing);
+    for(var i = 0; i < ids.length; i += 100){
+      var res = await sb.from('questions').select('*').in('id', ids.slice(i, i + 100));
+      if(res && !res.error && Array.isArray(res.data)){
+        res.data.forEach(function(q){
+          var qid = String(q.id).trim();
+          if(!have.has(qid)){ questions.push(q); have.add(qid); }
+        });
+      }
+    }
+  }catch(e){ console.warn('hydrateMissingQuestions failed', e); }
+}
+
 async function sbSync(){
   if(window.__fwAuthReady && !(await window.__fwAuthReady)) return;
   if(!sb){
@@ -2660,15 +3179,16 @@ async function sbSync(){
     return;
   }
   try{
-    let n=await sb.from('nodes').select('*').order('sort_order'); if(Array.isArray(n.data)) nodes=n.data;
-    let q=await sb.from('questions').select('*').order('order_index'); if(Array.isArray(q.data)) questions=q.data;
-    let r=await sb.from('responses').select('*').order('created_at',{ascending:false}); if(Array.isArray(r.data)) responses=r.data;
-    let t=await sb.from('targets').select('*'); if(Array.isArray(t.data)) targetRecords=t.data;
+    let n=await sbFetchAllRows('nodes',['sort_order','id']); if(Array.isArray(n.data)) nodes=n.data;
+    let q=await sbFetchAllRows('questions',['order_index','id']); if(Array.isArray(q.data)) questions=q.data;
+    let r=await sbFetchAllRows('responses',[['created_at',false],'id']); if(Array.isArray(r.data)) responses=r.data;
+    let t=await sbFetchAllRows('targets',['id']); if(Array.isArray(t.data)) targetRecords=t.data;
     let p=await sb.from('item_prices').select('*'); if(Array.isArray(p.data)) plItems=p.data;
     let u=await sb.from('profiles').select('*'); if(Array.isArray(u.data)) users=u.data;
     let piv=await sb.from('piv_submissions').select('*').order('created_at',{ascending:false});
     var syncError = [n,q,r,t,p,u,piv].find(x => x && x.error);
     if(syncError) throw new Error(syncError.error.message);
+    await hydrateMissingQuestions();
     if(piv && Array.isArray(piv.data) && !piv.error){
       pivRecords = piv.data;
     } else {
