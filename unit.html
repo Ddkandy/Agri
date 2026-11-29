@@ -314,64 +314,55 @@ select, input, textarea { -webkit-appearance: none; appearance: none; }
 </div>
 
 <!-- ========================================================================= -->
-<!-- SECTION 3: MY DATA                                                        -->
+<!-- SECTION 3: MY DATA (SEPARATE EXTENSION & DEVELOPMENT FILTERS + EXCEL)    -->
 <!-- ========================================================================= -->
 <div id="panel-mydata" class="mt-5 hidden space-y-5">
   <div class="card space-y-4">
     <div class="flex flex-wrap justify-between items-center gap-2">
       <div>
         <h2 class="font-bold text-[20px]">My Data</h2>
-        <p class="text-xs text-slate-500">Extension & Development Data Summary Tables + Excel Export</p>
+        <p class="text-xs text-slate-500">Extension & Development Data Tables — Separate Filters & Excel Export</p>
       </div>
-      <button onclick="downloadFilteredMyExcel()" class="btn btn-success text-xs px-4 py-2">⬇ Download Filtered Excel</button>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="downloadExtensionMyExcel()" class="btn btn-success text-xs px-4 py-2">⬇ Extension Excel</button>
+        <button onclick="downloadDevelopmentMyExcel()" class="btn btn-primary text-xs px-4 py-2">⬇ Development Excel</button>
+      </div>
     </div>
 
-    <div class="grid md:grid-cols-5 gap-3 bg-slate-50 p-3 rounded-2xl border">
-      <div>
-        <label class="text-[11px] font-semibold text-slate-500">Main Type</label>
-        <select id="myFilterMain" onchange="onMyFilterChange()" class="mt-1 bg-white text-xs">
-          <option value="">All (Extension & Dev)</option>
-          <option value="extension">Extension</option>
-          <option value="development">Development</option>
-        </select>
-      </div>
-      <div>
-        <label class="text-[11px] font-semibold text-slate-500">Season / Year</label>
-        <select id="myFilterL1" onchange="renderMy()" class="mt-1 bg-white text-xs"><option value="">All</option></select>
-      </div>
-      <div>
-        <label class="text-[11px] font-semibold text-slate-500">Main Program</label>
-        <select id="myFilterL2" onchange="renderMy()" class="mt-1 bg-white text-xs"><option value="">All</option></select>
-      </div>
-      <div>
-        <label class="text-[11px] font-semibold text-slate-500">Sub Program / Item</label>
-        <select id="myFilterL3" onchange="renderMy()" class="mt-1 bg-white text-xs"><option value="">All</option></select>
-      </div>
-      <div>
-        <label class="text-[11px] font-semibold text-slate-500">Search</label>
-        <input id="mySearch" placeholder="Search..." oninput="renderMy()" class="mt-1 bg-white text-xs">
-      </div>
-      <div>
-        <label class="text-[11px] font-semibold text-blue-700">Extension – Data Updated Month(s)</label>
-        <select id="myFilterExtMonths" multiple size="3" onchange="renderMy()" class="mt-1 bg-white text-xs w-full">
-          <option value="">All Months</option>
-        </select>
-        <p class="text-[10px] text-slate-500 mt-1">Select one or more months (Ctrl / long press).</p>
-      </div>
-      <div>
-        <label class="text-[11px] font-semibold text-emerald-700">Development – Data Updated Month(s)</label>
-        <select id="myFilterDevMonths" multiple size="3" onchange="renderMy()" class="mt-1 bg-white text-xs w-full">
-          <option value="">All Months</option>
-        </select>
-        <p class="text-[10px] text-slate-500 mt-1">Select one or more months (Ctrl / long press).</p>
-      </div>
+    <div class="bg-slate-50 p-3 rounded-2xl border">
+      <label class="text-[11px] font-semibold text-slate-500">Global Search</label>
+      <input id="mySearch" placeholder="Search beneficiary, item, program..." oninput="renderMy()" class="mt-1 bg-white text-xs">
     </div>
   </div>
 
+  <!-- EXTENSION DATA TABLE + OWN FILTERS + EXCEL -->
   <div id="extDataSection" class="card space-y-3 border-l-4 border-l-blue-600">
-    <div class="flex justify-between items-center">
+    <div class="flex flex-wrap justify-between items-center gap-2">
       <h3 class="font-bold text-base text-blue-900">🌾 Extension Data Table (<span id="extDataCount">0</span>)</h3>
+      <button onclick="downloadExtensionMyExcel()" class="btn btn-success text-xs px-3 py-1.5">⬇ Download Extension Excel</button>
     </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-blue-50/50 p-3 rounded-xl border border-blue-100">
+      <div>
+        <label class="text-[11px] font-semibold text-blue-900">Season</label>
+        <select id="extMyFilterSeason" onchange="onExtMyFilterChange('season')" class="mt-1 bg-white text-xs"><option value="">All Seasons</option></select>
+      </div>
+      <div>
+        <label class="text-[11px] font-semibold text-blue-900">Main Program</label>
+        <select id="extMyFilterMain" onchange="onExtMyFilterChange('main')" class="mt-1 bg-white text-xs"><option value="">All Main Programs</option></select>
+      </div>
+      <div>
+        <label class="text-[11px] font-semibold text-blue-900">Sub Program</label>
+        <select id="extMyFilterSub" onchange="renderMy()" class="mt-1 bg-white text-xs"><option value="">All Sub Programs</option></select>
+      </div>
+      <div>
+        <label class="text-[11px] font-semibold text-blue-900">Updated Month(s)</label>
+        <select id="myFilterExtMonths" multiple size="2" onchange="renderMy()" class="mt-1 bg-white text-xs w-full">
+          <option value="">All Months</option>
+        </select>
+      </div>
+    </div>
+
     <div class="table-wrap">
       <table id="extUnitDataTable">
         <thead id="extMyThead"></thead>
@@ -380,10 +371,38 @@ select, input, textarea { -webkit-appearance: none; appearance: none; }
     </div>
   </div>
 
+  <!-- DEVELOPMENT DATA TABLE + OWN FILTERS + EXCEL -->
   <div id="devDataSection" class="card space-y-3 border-l-4 border-l-emerald-600">
-    <div class="flex justify-between items-center">
+    <div class="flex flex-wrap justify-between items-center gap-2">
       <h3 class="font-bold text-base text-emerald-900">🏗️ Development Data Table (<span id="devDataCount">0</span>)</h3>
+      <button onclick="downloadDevelopmentMyExcel()" class="btn btn-success text-xs px-3 py-1.5">⬇ Download Development Excel</button>
     </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-emerald-50/50 p-3 rounded-xl border border-emerald-100">
+      <div>
+        <label class="text-[11px] font-semibold text-emerald-900">Year</label>
+        <select id="devMyFilterYear" onchange="onDevMyFilterChange('year')" class="mt-1 bg-white text-xs"><option value="">All Years</option></select>
+      </div>
+      <div>
+        <label class="text-[11px] font-semibold text-emerald-900">Main Program</label>
+        <select id="devMyFilterMain" onchange="onDevMyFilterChange('main')" class="mt-1 bg-white text-xs"><option value="">All Main Programs</option></select>
+      </div>
+      <div>
+        <label class="text-[11px] font-semibold text-emerald-900">Sub Program</label>
+        <select id="devMyFilterSub" onchange="onDevMyFilterChange('sub')" class="mt-1 bg-white text-xs"><option value="">All Sub Programs</option></select>
+      </div>
+      <div>
+        <label class="text-[11px] font-semibold text-emerald-900">Item</label>
+        <select id="devMyFilterItem" onchange="renderMy()" class="mt-1 bg-white text-xs"><option value="">All Items</option></select>
+      </div>
+      <div>
+        <label class="text-[11px] font-semibold text-emerald-900">Updated Month(s)</label>
+        <select id="myFilterDevMonths" multiple size="2" onchange="renderMy()" class="mt-1 bg-white text-xs w-full">
+          <option value="">All Months</option>
+        </select>
+      </div>
+    </div>
+
     <div class="table-wrap">
       <table id="devUnitDataTable">
         <thead id="devMyThead"></thead>
@@ -690,6 +709,12 @@ function getProgressedQtyForEntry(r, itemFilterName){
       return Number(r.answers.__per_item_qty[matchKey]);
     }
   }
+  if(itemFilterName && r && r.answers && r.answers.__item_quantities && typeof r.answers.__item_quantities === 'object'){
+    var iqKey = Object.keys(r.answers.__item_quantities).find(k => norm(k) === norm(itemFilterName));
+    if(iqKey !== undefined && r.answers.__item_quantities[iqKey] !== undefined && !isNaN(Number(r.answers.__item_quantities[iqKey]))){
+      return Number(r.answers.__item_quantities[iqKey]);
+    }
+  }
   if(r && r.answers && r.answers.__progress_qty !== undefined && r.answers.__progress_qty !== null && !isNaN(Number(r.answers.__progress_qty))) {
     return Number(r.answers.__progress_qty);
   }
@@ -700,6 +725,7 @@ function getProgressedQtyForEntry(r, itemFilterName){
 }
 
 function getItemNameForEntry(r){
+  if(r && r._singleItem) return String(r._singleItem);
   if(r && r.answers){
     if(r.answers.__item_name) return String(r.answers.__item_name);
     if(Array.isArray(r.answers.__selected_items) && r.answers.__selected_items.length > 0){
@@ -1288,9 +1314,7 @@ function renderTargetProgressBox(){
 
 function getEffectiveQuestionsForNode(nodeId, isDev){
   var qs = (questions||[]).filter(q => String(q.node_id) === String(nodeId));
-  // Development questions must belong to the selected, existing item node.
   if(isDev && nodeId && !(nodes||[]).some(n => String(n.id)===String(nodeId) && norm(n.main_type)==='development')) qs = [];
-  // Extension questions are scoped to the selected Sub Program, then safely fall back to parents.
   if(!isDev && !qs.length){
     var fallbackIds = [curSub, curL2, curL1].filter(Boolean).map(String);
     for(var i = 0; i < fallbackIds.length; i++){
@@ -1320,6 +1344,7 @@ function getEffectiveQuestionsForNode(nodeId, isDev){
 function getDevelopmentItemNode(itemTitle){
   return (nodes||[]).find(n => norm(n.main_type)==='development' && Number(n.level)===4 && String(n.parent_id)===String(curL3) && norm(n.title)===norm(itemTitle)) || null;
 }
+
 function getDevelopmentItemExtraQuestions(itemTitle){
   var itemNode = getDevelopmentItemNode(itemTitle);
   if(!itemNode) return [];
@@ -1329,10 +1354,6 @@ function getDevelopmentItemExtraQuestions(itemTitle){
     is_required:q.is_required!==false && q.required!==false,order_index:q.order_index||0
   }));
 }
-
-
-
-
 
 function renderSingleQuestionControl(q, inputName, isRequired){
   var opts = Array.isArray(q.options) ? q.options : [];
@@ -1592,34 +1613,73 @@ function resetFormInputsOnly(){
   }
 }
 
-/* ================= My Data (Extension & Development Tables + Excel + Edit/Delete) ================= */
-function onMyFilterChange(){
-  var fL1 = document.getElementById('myFilterL1');
-  var fL2 = document.getElementById('myFilterL2');
-  var fL3 = document.getElementById('myFilterL3');
-  if(fL1) fL1.value = '';
-  if(fL2) fL2.value = '';
-  if(fL3) fL3.value = '';
+/* ================= My Data (Separate Extension & Development Filters + Per-Item Delete + Excel) ================= */
+function onExtMyFilterChange(level){
+  if(level === 'season'){
+    var mEl = document.getElementById('extMyFilterMain');
+    var sEl = document.getElementById('extMyFilterSub');
+    if(mEl) mEl.value = '';
+    if(sEl) sEl.value = '';
+  } else if(level === 'main'){
+    var sEl2 = document.getElementById('extMyFilterSub');
+    if(sEl2) sEl2.value = '';
+  }
   renderMy();
 }
 
-function populateMyFilters(mine){
-  var selMain = (document.getElementById('myFilterMain') || {}).value || '';
-  var base = mine.filter(r => !selMain || norm(r.main_type) === norm(selMain));
+function onDevMyFilterChange(level){
+  if(level === 'year'){
+    var mEl = document.getElementById('devMyFilterMain');
+    var sEl = document.getElementById('devMyFilterSub');
+    var iEl = document.getElementById('devMyFilterItem');
+    if(mEl) mEl.value = '';
+    if(sEl) sEl.value = '';
+    if(iEl) iEl.value = '';
+  } else if(level === 'main'){
+    var sEl2 = document.getElementById('devMyFilterSub');
+    var iEl2 = document.getElementById('devMyFilterItem');
+    if(sEl2) sEl2.value = '';
+    if(iEl2) iEl2.value = '';
+  } else if(level === 'sub'){
+    var iEl3 = document.getElementById('devMyFilterItem');
+    if(iEl3) iEl3.value = '';
+  }
+  renderMy();
+}
 
-  var l1Vals = [...new Set(base.map(r => r.level1).filter(Boolean))];
-  var l2Vals = [...new Set(base.map(r => r.level2).filter(Boolean))];
-  var l3Vals = [];
-  base.forEach(r => {
-    if(r.level3) l3Vals.push(r.level3);
-    var it = getItemNameForEntry(r);
-    if(it) it.split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>l3Vals.push(x));
-  });
-  l3Vals = [...new Set(l3Vals)];
+function populateSeparateMyFilters(extAll, devExpandedAll){
+  // Extension filters
+  var eSeasons = [...new Set(extAll.map(r => r.level1).filter(Boolean))];
+  populateSelectOptions('extMyFilterSeason', eSeasons, 'All Seasons');
+  var fESea = (document.getElementById('extMyFilterSeason') || {}).value || '';
+  var eBySea = fESea ? extAll.filter(r => norm(r.level1) === norm(fESea)) : extAll;
 
-  populateSelectOptions('myFilterL1', l1Vals, 'All Season / Year');
-  populateSelectOptions('myFilterL2', l2Vals, 'All Main Programs');
-  populateSelectOptions('myFilterL3', l3Vals, 'All Sub Prog / Items');
+  var eMains = [...new Set(eBySea.map(r => r.level2).filter(Boolean))];
+  populateSelectOptions('extMyFilterMain', eMains, 'All Main Programs');
+  var fEMain = (document.getElementById('extMyFilterMain') || {}).value || '';
+  var eByMain = fEMain ? eBySea.filter(r => norm(r.level2) === norm(fEMain)) : eBySea;
+
+  var eSubs = [...new Set(eByMain.map(r => r.level3).filter(Boolean))];
+  populateSelectOptions('extMyFilterSub', eSubs, 'All Sub Programs');
+
+  // Development filters
+  var dYears = [...new Set(devExpandedAll.map(r => r.level1).filter(Boolean))];
+  populateSelectOptions('devMyFilterYear', dYears, 'All Years');
+  var fDYear = (document.getElementById('devMyFilterYear') || {}).value || '';
+  var dByYear = fDYear ? devExpandedAll.filter(r => norm(r.level1) === norm(fDYear)) : devExpandedAll;
+
+  var dMains = [...new Set(dByYear.map(r => r.level2).filter(Boolean))];
+  populateSelectOptions('devMyFilterMain', dMains, 'All Main Programs');
+  var fDMain = (document.getElementById('devMyFilterMain') || {}).value || '';
+  var dByMain = fDMain ? dByYear.filter(r => norm(r.level2) === norm(fDMain)) : dByYear;
+
+  var dSubs = [...new Set(dByMain.map(r => r.level3).filter(Boolean))];
+  populateSelectOptions('devMyFilterSub', dSubs, 'All Sub Programs');
+  var fDSub = (document.getElementById('devMyFilterSub') || {}).value || '';
+  var dBySub = fDSub ? dByMain.filter(r => norm(r.level3) === norm(fDSub)) : dByMain;
+
+  var dItems = [...new Set(dBySub.map(r => r._singleItem).filter(x => x && x !== '-'))];
+  populateSelectOptions('devMyFilterItem', dItems, 'All Items');
 }
 
 function getQuestionLabelByKey(key, sampleVal){
@@ -1672,7 +1732,12 @@ function expandMyDevEntries(devList){
           : (getProgressedQtyForEntry(r) / selItems.length);
         mergedAns.__item_name = itName;
         mergedAns.__progress_qty = perQty;
-        rows.push(Object.assign({}, r, { _singleItem: itName, _displayQty: perQty, answers: mergedAns }));
+        rows.push(Object.assign({}, r, {
+          _singleItem: itName,
+          _displayQty: perQty,
+          _isMultiPart: true,
+          answers: mergedAns
+        }));
       });
     } else {
       var singleName = selItems[0] || getItemNameForEntry(r) || '-';
@@ -1682,7 +1747,12 @@ function expandMyDevEntries(devList){
           mergedSingle[sk] = ans.__item_specific[singleName][sk];
         });
       }
-      rows.push(Object.assign({}, r, { _singleItem: singleName, _displayQty: getProgressedQtyForEntry(r, singleName), answers: mergedSingle }));
+      rows.push(Object.assign({}, r, {
+        _singleItem: singleName,
+        _displayQty: getProgressedQtyForEntry(r, singleName),
+        _isMultiPart: false,
+        answers: mergedSingle
+      }));
     }
   });
   return rows;
@@ -1762,33 +1832,47 @@ function isResponseWithinDays(r, days){
   return Number.isFinite(created) && Date.now() - created <= days * 24 * 60 * 60 * 1000 && Date.now() >= created;
 }
 
-function getFilteredMyResponses(){
-  var mine = getMyResponses();
-  var fMain = (document.getElementById('myFilterMain') || {}).value || '';
-  var fL1 = (document.getElementById('myFilterL1') || {}).value || '';
-  var fL2 = (document.getElementById('myFilterL2') || {}).value || '';
-  var fL3 = (document.getElementById('myFilterL3') || {}).value || '';
+function getFilteredExtensionMyRows(mine){
   var q = norm((document.getElementById('mySearch') || {}).value || '');
+  var fSea = (document.getElementById('extMyFilterSeason') || {}).value || '';
+  var fMain = (document.getElementById('extMyFilterMain') || {}).value || '';
+  var fSub = (document.getElementById('extMyFilterSub') || {}).value || '';
   var extMonths = getSelectedMonthValues('myFilterExtMonths');
-  var devMonths = getSelectedMonthValues('myFilterDevMonths');
 
-  return mine.filter(r => {
-    var type = norm(r.main_type);
-    if(fMain && type !== norm(fMain)) return false;
-    if(fL1 && norm(r.level1) !== norm(fL1)) return false;
-    if(fL2 && norm(r.level2) !== norm(fL2)) return false;
-    if(fL3){
-      var itStr = getItemNameForEntry(r);
-      if(norm(r.level3) !== norm(fL3) && !norm(itStr).includes(norm(fL3))) return false;
-    }
-    if(type === 'extension' && extMonths.length){
+  return (mine || []).filter(r => {
+    if(norm(r.main_type) !== 'extension') return false;
+    if(fSea && norm(r.level1) !== norm(fSea)) return false;
+    if(fMain && norm(r.level2) !== norm(fMain)) return false;
+    if(fSub && norm(r.level3) !== norm(fSub)) return false;
+    if(extMonths.length){
       if(!r.created_at || !extMonths.includes(new Date(r.created_at).getFullYear() + '-' + String(new Date(r.created_at).getMonth()+1).padStart(2,'0'))) return false;
     }
-    if(type === 'development' && devMonths.length){
+    if(q){
+      var blob = [r.level1, r.level2, r.level3, getOfficerForEntry(r), JSON.stringify(r.answers||{})].join(' ');
+      if(!norm(blob).includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function getFilteredDevelopmentMyRows(devExpandedAll){
+  var q = norm((document.getElementById('mySearch') || {}).value || '');
+  var fYear = (document.getElementById('devMyFilterYear') || {}).value || '';
+  var fMain = (document.getElementById('devMyFilterMain') || {}).value || '';
+  var fSub = (document.getElementById('devMyFilterSub') || {}).value || '';
+  var fItem = (document.getElementById('devMyFilterItem') || {}).value || '';
+  var devMonths = getSelectedMonthValues('myFilterDevMonths');
+
+  return (devExpandedAll || []).filter(r => {
+    if(fYear && norm(r.level1) !== norm(fYear)) return false;
+    if(fMain && norm(r.level2) !== norm(fMain)) return false;
+    if(fSub && norm(r.level3) !== norm(fSub)) return false;
+    if(fItem && norm(r._singleItem) !== norm(fItem)) return false;
+    if(devMonths.length){
       if(!r.created_at || !devMonths.includes(new Date(r.created_at).getFullYear() + '-' + String(new Date(r.created_at).getMonth()+1).padStart(2,'0'))) return false;
     }
     if(q){
-      var blob = [r.level1, r.level2, r.level3, getItemNameForEntry(r), getOfficerForEntry(r), JSON.stringify(r.answers||{})].join(' ');
+      var blob = [r.level1, r.level2, r.level3, r._singleItem, getOfficerForEntry(r), JSON.stringify(r.answers||{})].join(' ');
       if(!norm(blob).includes(q)) return false;
     }
     return true;
@@ -1797,16 +1881,18 @@ function getFilteredMyResponses(){
 
 function renderMy(){
   var mine = getMyResponses();
-  populateMyFilters(mine);
+  var extAll = mine.filter(r => norm(r.main_type) === 'extension');
+  var devExpandedAll = expandMyDevEntries(mine.filter(r => norm(r.main_type) === 'development'));
+
+  populateSeparateMyFilters(extAll, devExpandedAll);
   populateMyMonthFilters(mine);
-  var fMain = (document.getElementById('myFilterMain') || {}).value || '';
-  var filtered = getFilteredMyResponses();
 
-  var extRows = filtered.filter(r => norm(r.main_type) === 'extension');
-  var devRows = expandMyDevEntries(filtered.filter(r => norm(r.main_type) === 'development'));
+  var extRows = getFilteredExtensionMyRows(extAll);
+  var devRows = getFilteredDevelopmentMyRows(devExpandedAll);
 
-  document.getElementById('extDataSection').classList.toggle('hidden', fMain === 'development');
-  document.getElementById('devDataSection').classList.toggle('hidden', fMain === 'extension');
+  window._lastExtMyRows = extRows;
+  window._lastDevMyRows = devRows;
+
   document.getElementById('extDataCount').textContent = extRows.length;
   document.getElementById('devDataCount').textContent = devRows.length;
 
@@ -1826,11 +1912,13 @@ function renderMy(){
       '<td class="text-xs text-slate-500">' + dt + '</td>' +
       '<td class="whitespace-nowrap">' +
       (isResponseWithinDays(r, 15) ? '<button onclick="openMyEdit(\'' + r.id + '\',\'\')" class="text-indigo-600 font-bold text-xs mr-2">Edit</button>' : '<span class="text-slate-400 text-xs mr-2">Edit expired</span>') +
-      (isResponseWithinDays(r, 2) ? '<button onclick="deleteMyRow(\'' + r.id + '\')" class="text-indigo-700 font-bold text-xs">✏ Edit</button>' : '<span class="text-slate-400 text-xs">Delete expired</span>') +
+      (isResponseWithinDays(r, 2) ? '<button onclick="deleteMyRow(\'' + r.id + '\',\'\')" class="text-red-600 font-bold text-xs">Delete</button>' : '<span class="text-slate-400 text-xs">Delete expired</span>') +
       '</td></tr>';
   }).join('') : '<tr><td colspan="' + (7 + extQKeys.length) + '" class="text-center py-6 text-slate-400">No Extension records found</td></tr>';
 
   var devCols = getOrderedDevColumnsForMyData(devRows);
+  window._lastDevMyCols = devCols;
+
   document.getElementById('devMyThead').innerHTML = '<tr><th>Year</th><th>Main Program</th><th>Sub Program</th><th>Item</th><th>AI Officer</th><th>Qty</th>' +
     devCols.map(c => '<th>' + c.title + '</th>').join('') + '<th>Date</th><th>Action</th></tr>';
 
@@ -1842,7 +1930,7 @@ function renderMy(){
       '<td class="text-xs text-slate-500">' + dt + '</td>' +
       '<td class="whitespace-nowrap">' +
       (isResponseWithinDays(r, 15) ? '<button onclick="openMyEdit(\'' + r.id + '\',\'' + safeIt + '\')" class="text-indigo-600 font-bold text-xs mr-2">Edit</button>' : '<span class="text-slate-400 text-xs mr-2">Edit expired</span>') +
-      (isResponseWithinDays(r, 2) ? '<button onclick="deleteMyRow(\'' + r.id + '\')" class="text-indigo-700 font-bold text-xs">✏ Edit</button>' : '<span class="text-slate-400 text-xs">Delete expired</span>') +
+      (isResponseWithinDays(r, 2) ? '<button onclick="deleteMyRow(\'' + r.id + '\',\'' + safeIt + '\')" class="text-red-600 font-bold text-xs">Delete</button>' : '<span class="text-slate-400 text-xs">Delete expired</span>') +
       '</td></tr>';
   }).join('') : '<tr><td colspan="' + (8 + devCols.length) + '" class="text-center py-6 text-slate-400">No Development records found</td></tr>';
 }
@@ -1857,11 +1945,12 @@ function openMyEdit(id, itemEnc){
   document.getElementById('myEditQty').value = editingItemName ? getProgressedQtyForEntry(r, editingItemName) : getProgressedQtyForEntry(r);
 
   var ans = r.answers || {};
+  var targetObj = (editingItemName && ans.__item_specific && ans.__item_specific[editingItemName]) ? ans.__item_specific[editingItemName] : ans;
   var fieldsHtml = '';
-  Object.keys(ans).forEach(k => {
+  Object.keys(targetObj).forEach(k => {
     if(k.startsWith('__')) return;
-    var lbl = getQuestionLabelByKey(k, ans[k]);
-    var val = Array.isArray(ans[k]) ? ans[k].join(', ') : (ans[k] || '');
+    var lbl = getQuestionLabelByKey(k, targetObj[k]);
+    var val = Array.isArray(targetObj[k]) ? targetObj[k].join(', ') : (targetObj[k] || '');
     fieldsHtml += '<div><label class="text-xs font-semibold">' + lbl + '</label><input type="text" data-edit-key="' + k + '" value="' + String(val).replace(/"/g,'&quot;') + '" class="mt-1 bg-white text-xs"></div>';
   });
   document.getElementById('myEditFields').innerHTML = fieldsHtml;
@@ -1880,11 +1969,25 @@ async function saveMyEdit(){
   if(!isResponseWithinDays(r, 15)) { closeMyEdit(); return showToast('15-day edit period has expired.', false); }
   var newQty = parseFloat(document.getElementById('myEditQty').value) || 0;
   var ans = Object.assign({}, r.answers || {});
+  var spTarget = (editingItemName && ans.__item_specific && ans.__item_specific[editingItemName])
+    ? Object.assign({}, ans.__item_specific[editingItemName])
+    : null;
+
   document.querySelectorAll('#myEditFields input[data-edit-key]').forEach(inp => {
-    ans[inp.getAttribute('data-edit-key')] = inp.value;
+    var key = inp.getAttribute('data-edit-key');
+    if(spTarget && Object.prototype.hasOwnProperty.call(spTarget, key)){
+      spTarget[key] = inp.value;
+    } else {
+      ans[key] = inp.value;
+    }
   });
+
+  if(editingItemName && spTarget){
+    ans.__item_specific = Object.assign({}, ans.__item_specific, { [editingItemName]: spTarget });
+  }
+
   if(editingItemName && ans.__per_item_qty){
-    ans.__per_item_qty[editingItemName] = newQty;
+    ans.__per_item_qty = Object.assign({}, ans.__per_item_qty, { [editingItemName]: newQty });
     ans.__progress_qty = Object.values(ans.__per_item_qty).reduce((s,v)=>s+(Number(v)||0), 0);
   } else {
     ans.__progress_qty = newQty;
@@ -1898,10 +2001,54 @@ async function saveMyEdit(){
   closeMyEdit(); renderMy(); renderUnitTargets();
 }
 
-async function deleteMyRow(id){
+async function deleteMyRow(id, itemEnc){
   var row = (responses||[]).find(r => String(r.id) === String(id));
   if(!row) return;
   if(!isResponseWithinDays(row, 2)) return showToast('Delete is allowed only within 2 days of submission.', false);
+
+  var targetItem = itemEnc ? decodeURIComponent(itemEnc) : '';
+  var ans = (row.answers && typeof row.answers === 'object') ? Object.assign({}, row.answers) : {};
+  var selItems = Array.isArray(ans.__selected_items) ? ans.__selected_items.filter(Boolean) : [];
+
+  if(norm(row.main_type) === 'development' && targetItem && selItems.length > 1){
+    var remainingItems = selItems.filter(it => norm(it) !== norm(targetItem));
+    if(remainingItems.length > 0 && remainingItems.length < selItems.length){
+      var okItem = await profConfirm('Delete only "' + targetItem + '"? Other item(s) will remain.', 'Delete Item');
+      if(!okItem) return;
+
+      ans.__selected_items = remainingItems;
+      ans.__item_name = remainingItems.join(', ');
+
+      if(ans.__per_item_qty && typeof ans.__per_item_qty === 'object'){
+        var nextPerQty = Object.assign({}, ans.__per_item_qty);
+        Object.keys(nextPerQty).forEach(k => { if(norm(k) === norm(targetItem)) delete nextPerQty[k]; });
+        ans.__per_item_qty = nextPerQty;
+        ans.__progress_qty = remainingItems.reduce((s, it) => s + (Number(nextPerQty[it]) || 0), 0);
+      } else if(ans.__progress_qty !== undefined){
+        ans.__progress_qty = Math.max(0, (Number(ans.__progress_qty) || 0) * (remainingItems.length / selItems.length));
+      }
+
+      if(ans.__item_specific && typeof ans.__item_specific === 'object'){
+        var nextSp = Object.assign({}, ans.__item_specific);
+        Object.keys(nextSp).forEach(k => { if(norm(k) === norm(targetItem)) delete nextSp[k]; });
+        ans.__item_specific = nextSp;
+      }
+
+      row.answers = ans;
+      row.node_path = [row.level1, row.level2, row.level3, remainingItems.join(', ')].filter(Boolean).join(' → ');
+
+      if(sb){
+        var updRes = await sb.from('responses').update({ answers: ans, node_path: row.node_path }).eq('id', id);
+        if(updRes.error) return showToast('Item Delete error: ' + updRes.error.message, false);
+      }
+
+      showToast('"' + targetItem + '" deleted ✓', true);
+      renderMy();
+      renderUnitTargets();
+      return;
+    }
+  }
+
   var ok = await profConfirm('Delete this record permanently?', 'Delete Record');
   if(!ok) return;
   if(sb){
@@ -1913,57 +2060,175 @@ async function deleteMyRow(id){
   renderMy(); renderUnitTargets();
 }
 
-function downloadFilteredMyExcel(){
+function downloadExtensionMyExcel(){
   if(typeof XLSX === 'undefined') return showToast('Excel library not loaded', false);
+  var extSource = Array.isArray(window._lastExtMyRows)
+    ? window._lastExtMyRows
+    : getFilteredExtensionMyRows(getMyResponses().filter(r => norm(r.main_type) === 'extension'));
+
+  if(!extSource.length) return showToast('No filtered Extension data to export', false);
+
+  var extRows = extSource.map(r => {
+    var obj = {
+      Season: r.level1||'',
+      Main_Program: r.level2||'',
+      Sub_Program: r.level3||'',
+      AI_Officer: getOfficerForEntry(r),
+      Qty: getProgressedQtyForEntry(r),
+      Date: r.created_at ? new Date(r.created_at).toLocaleDateString() : ''
+    };
+    Object.keys(r.answers||{}).forEach(k => {
+      if(!k.startsWith('__')) obj[getQuestionLabelByKey(k)] = formatAnswerCell(r.answers[k]);
+    });
+    return obj;
+  });
+
   var wb = XLSX.utils.book_new();
-  var mine = getFilteredMyResponses();
-  var extRows = mine.filter(r => norm(r.main_type) === 'extension').map(r => {
-    var obj = { Season: r.level1||'', Main_Program: r.level2||'', Sub_Program: r.level3||'', Qty: getProgressedQtyForEntry(r) };
-    Object.keys(r.answers||{}).forEach(k => { if(!k.startsWith('__')) obj[getQuestionLabelByKey(k)] = formatAnswerCell(r.answers[k]); });
-    return obj;
-  });
-  var devRows = expandMyDevEntries(mine.filter(r => norm(r.main_type) === 'development')).map(r => {
-    var obj = { Year: r.level1||'', Main_Program: r.level2||'', Sub_Program: r.level3||'', Item: r._singleItem||'', Qty: r._displayQty||0 };
-    Object.keys(r.answers||{}).forEach(k => { if(!k.startsWith('__')) obj[getQuestionLabelByKey(k, r.answers[k])] = formatAnswerCell(r.answers[k]); });
-    return obj;
-  });
-  if(extRows.length) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(extRows), 'Extension_Data');
-  if(devRows.length) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(devRows), 'Development_Data');
-  if(!extRows.length && !devRows.length) return showToast('No data to export', false);
-  XLSX.writeFile(wb, 'Unit_My_Data.xlsx');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(extRows), 'Extension_Data');
+  XLSX.writeFile(wb, (myDiv || 'Unit') + '_Extension_Data.xlsx');
 }
 
-/* ================= Section 4: Item Price List ================= */
+function downloadDevelopmentMyExcel(){
+  if(typeof XLSX === 'undefined') return showToast('Excel library not loaded', false);
+  var devSource = Array.isArray(window._lastDevMyRows)
+    ? window._lastDevMyRows
+    : getFilteredDevelopmentMyRows(expandMyDevEntries(getMyResponses().filter(r => norm(r.main_type) === 'development')));
+
+  if(!devSource.length) return showToast('No filtered Development data to export', false);
+
+  var devCols = Array.isArray(window._lastDevMyCols) && window._lastDevMyCols.length
+    ? window._lastDevMyCols
+    : getOrderedDevColumnsForMyData(devSource);
+
+  var devRows = devSource.map(r => {
+    var obj = {
+      Year: r.level1||'',
+      Main_Program: r.level2||'',
+      Sub_Program: r.level3||'',
+      Item: r._singleItem||'',
+      AI_Officer: getOfficerForEntry(r),
+      Qty: r._displayQty||0,
+      Date: r.created_at ? new Date(r.created_at).toLocaleDateString() : ''
+    };
+    devCols.forEach(c => {
+      obj[c.title] = formatAnswerCell(getValFromCol(r.answers, c));
+    });
+    return obj;
+  });
+
+  var wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(devRows), 'Development_Data');
+  XLSX.writeFile(wb, (myDiv || 'Unit') + '_Development_Data.xlsx');
+}
+
+/* ================= Section 4: Item Price List (With Main Program Resolution) ================= */
+function getNormalizedPriceRows(){
+  var nodeById = new Map((nodes||[]).map(n => [String(n.id), n]));
+  return (itemPrices||[]).map(p => {
+    var year = p.year || p.level1 || '';
+    var mainProg = p.main_program || p.program || p.mainProg || p.level2 || '';
+    var subProg = p.sub_program || p.subProgram || p.level3 || '';
+    var itemName = p.item_name || p.item || p.title || '';
+
+    if((!mainProg || !subProg || !year) && p.node_id){
+      var cur = nodeById.get(String(p.node_id));
+      if(cur){
+        if(!itemName && cur.level === 4) itemName = cur.title;
+        var p3 = cur.level === 4 ? nodeById.get(String(cur.parent_id)) : (cur.level === 3 ? cur : null);
+        if(p3){
+          if(!subProg) subProg = p3.title;
+          var p2 = nodeById.get(String(p3.parent_id));
+          if(p2){
+            if(!mainProg) mainProg = p2.title;
+            var p1 = nodeById.get(String(p2.parent_id));
+            if(p1 && !year) year = p1.title;
+          }
+        }
+      }
+    }
+
+    if((!mainProg || !subProg || !year) && itemName){
+      var itNode = (nodes||[]).find(n => norm(n.main_type)==='development' && Number(n.level)===4 && norm(n.title)===norm(itemName));
+      if(itNode){
+        var sNode = nodeById.get(String(itNode.parent_id));
+        if(sNode){
+          if(!subProg) subProg = sNode.title;
+          var mNode = nodeById.get(String(sNode.parent_id));
+          if(mNode){
+            if(!mainProg) mainProg = mNode.title;
+            var yNode = nodeById.get(String(mNode.parent_id));
+            if(yNode && !year) year = yNode.title;
+          }
+        }
+      }
+    }
+
+    var unitPrice = parseNum(p.unit_price);
+    var govPrice = parseNum(p.gov_price);
+    var farmerPrice = (p.farmer_price !== undefined && p.farmer_price !== null && String(p.farmer_price).trim() !== '')
+      ? parseNum(p.farmer_price)
+      : Math.max(0, unitPrice - govPrice);
+    var subsidyVal = (p.subsidy_pct !== undefined && p.subsidy_pct !== null && String(p.subsidy_pct).trim() !== '')
+      ? String(p.subsidy_pct).replace(/%+$/,'') + '%'
+      : ((p.subsidy !== undefined && p.subsidy !== null && String(p.subsidy).trim() !== '') ? String(p.subsidy) : '0%');
+
+    return {
+      year: year || '-',
+      main_program: mainProg || '-',
+      sub_program: subProg || '-',
+      item_name: itemName || '-',
+      unit_price: unitPrice,
+      subsidy_display: subsidyVal,
+      gov_price: govPrice,
+      farmer_price: farmerPrice
+    };
+  });
+}
+
 function renderPriceListSection(){
-  var years = [...new Set((itemPrices||[]).map(p => p.year).filter(Boolean))];
+  var normList = getNormalizedPriceRows();
+  window._normPriceList = normList;
+  var years = [...new Set(normList.map(p => p.year).filter(y => y && y !== '-'))];
   populateSelectOptions('plFilterYear', years, 'All Years');
   onPriceYearChange();
 }
+
 function onPriceYearChange(){
-  var y = document.getElementById('plFilterYear').value;
-  var base = (itemPrices||[]).filter(p => !y || norm(p.year) === norm(y));
-  populateSelectOptions('plFilterMainProg', [...new Set(base.map(p => p.main_program).filter(Boolean))], 'All Main Programs');
+  var normList = window._normPriceList || getNormalizedPriceRows();
+  var y = (document.getElementById('plFilterYear') || {}).value || '';
+  var base = normList.filter(p => !y || norm(p.year) === norm(y));
+  var mains = [...new Set(base.map(p => p.main_program).filter(m => m && m !== '-'))];
+  populateSelectOptions('plFilterMainProg', mains, 'All Main Programs');
   onPriceMainProgChange();
 }
+
 function onPriceMainProgChange(){
-  var y = document.getElementById('plFilterYear').value;
-  var mp = document.getElementById('plFilterMainProg').value;
-  var base = (itemPrices||[]).filter(p => (!y || norm(p.year)===norm(y)) && (!mp || norm(p.main_program)===norm(mp)));
-  populateSelectOptions('plFilterSubProg', [...new Set(base.map(p => p.sub_program).filter(Boolean))], 'All Sub Programs');
+  var normList = window._normPriceList || getNormalizedPriceRows();
+  var y = (document.getElementById('plFilterYear') || {}).value || '';
+  var mp = (document.getElementById('plFilterMainProg') || {}).value || '';
+  var base = normList.filter(p => (!y || norm(p.year)===norm(y)) && (!mp || norm(p.main_program)===norm(mp)));
+  var subs = [...new Set(base.map(p => p.sub_program).filter(s => s && s !== '-'))];
+  populateSelectOptions('plFilterSubProg', subs, 'All Sub Programs');
   renderPriceListTable();
 }
+
 function renderPriceListTable(){
-  var y = document.getElementById('plFilterYear').value;
-  var mp = document.getElementById('plFilterMainProg').value;
-  var sp = document.getElementById('plFilterSubProg').value;
-  var rows = (itemPrices||[]).filter(p => (!y || norm(p.year)===norm(y)) && (!mp || norm(p.main_program)===norm(mp)) && (!sp || norm(p.sub_program)===norm(sp)));
+  var normList = window._normPriceList || getNormalizedPriceRows();
+  var y = (document.getElementById('plFilterYear') || {}).value || '';
+  var mp = (document.getElementById('plFilterMainProg') || {}).value || '';
+  var sp = (document.getElementById('plFilterSubProg') || {}).value || '';
+  var rows = normList.filter(p => (!y || norm(p.year)===norm(y)) && (!mp || norm(p.main_program)===norm(mp)) && (!sp || norm(p.sub_program)===norm(sp)));
+  window._filteredPriceList = rows;
+
   var tbody = document.getElementById('itemPriceListTbody');
-  tbody.innerHTML = rows.length ? rows.map(p => '<tr><td>'+(p.main_program||'-')+'</td><td>'+(p.sub_program||'-')+'</td><td class="font-semibold">'+(p.item_name||'-')+'</td><td class="text-right">Rs. '+parseNum(p.unit_price).toFixed(2)+'</td><td class="text-right">'+(p.subsidy_pct||0)+'%</td><td class="text-right text-emerald-700 font-semibold">Rs. '+parseNum(p.gov_price).toFixed(2)+'</td><td class="text-right text-indigo-700 font-bold">Rs. '+parseNum(p.farmer_price).toFixed(2)+'</td></tr>').join('') : '<tr><td colspan="7" class="text-center py-6 text-slate-400">No price list items found</td></tr>';
+  tbody.innerHTML = rows.length ? rows.map(p => '<tr><td class="font-bold text-slate-900">'+(p.main_program||'-')+'</td><td>'+(p.sub_program||'-')+'</td><td class="font-semibold text-indigo-950">'+(p.item_name||'-')+'</td><td class="text-right">Rs. '+parseNum(p.unit_price).toFixed(2)+'</td><td class="text-center font-bold text-amber-700">'+(p.subsidy_display||'0%')+'</td><td class="text-right text-emerald-700 font-semibold">Rs. '+parseNum(p.gov_price).toFixed(2)+'</td><td class="text-right text-indigo-700 font-bold">Rs. '+parseNum(p.farmer_price).toFixed(2)+'</td></tr>').join('') : '<tr><td colspan="7" class="text-center py-6 text-slate-400">No price list items found</td></tr>';
 }
+
 function downloadPriceListExcel(){
   if(typeof XLSX === 'undefined') return showToast('Excel library not loaded', false);
-  if(!(itemPrices||[]).length) return showToast('No data to export', false);
-  var ws = XLSX.utils.json_to_sheet(itemPrices.map(p => ({ Year: p.year, Main_Program: p.main_program, Sub_Program: p.sub_program, Item: p.item_name, Unit_Price: p.unit_price, Subsidy: p.subsidy_pct, Gov_Price: p.gov_price, Farmer_Price: p.farmer_price })));
+  var rows = window._filteredPriceList || getNormalizedPriceRows();
+  if(!rows.length) return showToast('No data to export', false);
+  var ws = XLSX.utils.json_to_sheet(rows.map(p => ({ Year: p.year, Main_Program: p.main_program, Sub_Program: p.sub_program, Item: p.item_name, Unit_Price: p.unit_price, Subsidy: p.subsidy_display, Gov_Price: p.gov_price, Farmer_Price: p.farmer_price })));
   var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Price_List');
   XLSX.writeFile(wb, 'Item_Price_List.xlsx');
 }
@@ -1998,7 +2263,7 @@ function onPivSubChange(){
 function onPivItemChange(){
   var y = document.getElementById('pivYear').value;
   var it = document.getElementById('pivItem').value;
-  var pr = (itemPrices||[]).find(p => (!y || norm(p.year)===norm(y)) && norm(p.item_name)===norm(it));
+  var pr = getNormalizedPriceRows().find(p => (!y || norm(p.year)===norm(y)) && norm(p.item_name)===norm(it));
   window._curPivFarmerRate = pr ? parseNum(pr.farmer_price) : 0;
   document.getElementById('pivFarmerUnitRate').textContent = 'Rs. ' + window._curPivFarmerRate.toFixed(2);
   recalcPivPaymentAmount();
