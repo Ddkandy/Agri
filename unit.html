@@ -2385,6 +2385,22 @@ function downloadPivExcel(){
 }
 
 /* ================= Supabase Sync & Auth ================= */
+/* Fetch every row of a table (Supabase returns at most 1000 rows per request). */
+async function sbFetchAllRows(table, orderCols){
+  var out = [], from = 0, step = 1000;
+  while(true){
+    var qy = sb.from(table).select('*');
+    (orderCols || []).forEach(function(c){ qy = qy.order(c); });
+    var res = await qy.range(from, from + step - 1);
+    if(res.error) return { data: null, error: res.error };
+    var chunk = Array.isArray(res.data) ? res.data : [];
+    out = out.concat(chunk);
+    if(chunk.length < step) break;
+    from += step;
+  }
+  return { data: out, error: null };
+}
+
 async function sbSyncAll(){
   if(window.__fwAuthReady && !(await window.__fwAuthReady)) return;
   var st = document.getElementById('sbSyncStatus');
@@ -2392,11 +2408,11 @@ async function sbSyncAll(){
   if(!sb){ if(st) st.textContent = 'Offline Mode'; return; }
   try{
     var [nRes, qRes, rRes, pRes, tRes, pivRes] = await Promise.all([
-      sb.from('nodes').select('*'),
-      sb.from('questions').select('*'),
+      sbFetchAllRows('nodes', ['id']),
+      sbFetchAllRows('questions', ['id']),
       sb.from('responses').select('*').order('created_at', { ascending: false }),
       sb.from('item_prices').select('*'),
-      sb.from('targets').select('*'),
+      sbFetchAllRows('targets', ['id']),
       sb.from('piv_submissions').select('*').order('created_at', { ascending: false })
     ]);
     var syncError = [nRes,qRes,rRes,pRes,tRes,pivRes].find(x => x && x.error);
